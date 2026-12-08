@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{%- assign k = site.data.kinds[page.kind] -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 220 | plus: 1 -%}
+{%- assign track = site.data.series | where: "id", page.track | first -%}
+<div class="wrap">
+  <header class="page-head">
+    <span class="kind k-{{ page.kind }}">{{ k.label | default: page.kind }}</span>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">Published {{ page.date | date: "%-d %B %Y" }}</time>
+      {% if page.experiment_date %}<span>Experiment run {{ page.experiment_date | date: "%-d %B %Y" }}</span>{% endif %}
+      <span>{{ mins }} min read</span>
+      {% if track %}<a href="{{ '/engineering-intelligence/' | relative_url }}#{{ track.id }}">{{ track.title }}</a>{% endif %}
+      {% if page.repo %}<a href="{{ page.repo }}">Code and data ↗</a>{% endif %}
+      <button class="share" type="button" data-url="{{ page.url | absolute_url }}">Copy link</button>
+    </p>
+  </header>
+  <div class="article">
+    <article class="prose" id="article">
+      {% if page.question or page.finding %}
+      <div class="qbox">
+        {% if page.question %}<div><b>Research question</b>{{ page.question }}</div>{% endif %}
+        {% if page.finding %}<div><b>Finding</b>{{ page.finding }}</div>{% endif %}
+        {% if page.scope %}<div><b>Scope</b>{{ page.scope }}</div>{% endif %}
+      </div>
+      {% endif %}
+      {{ content }}
+      {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}
+      <nav class="pager" aria-label="More articles">
+        {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>Previous</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+        {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Next</small>{{ page.next.title }}</a>{% endif %}
+      </nav>
+    </article>
+    <aside class="toc" id="toc" aria-label="On this page" hidden><b>On this page</b></aside>
+  </div>
+</div>

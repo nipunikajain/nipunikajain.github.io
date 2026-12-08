@@ -1,0 +1,54 @@
+# Site settings. GitHub Pages builds this with Jekyll on every push to main.
+title: Nipunika Jain
+tagline: AI Product Manager · Applied AI Research & Engineering
+description: >-
+  Senior AI Product Manager at Infoblox. Independent experiments on agent
+  harnesses, context management and inference cost, with controlled baselines
+  and published limits.
+url: "https://nipunikajain.github.io"
+baseurl: ""
+lang: en
+timezone: America/Vancouver
+author:
+  name: Nipunika Jain
+  url: https://nipunikajain.github.io
+social:
+  name: Nipunika Jain
+  links:
+    - https://www.linkedin.com/in/nipunikajain
+    - https://github.com/nipunikajain
+twitter:
+  card: summary_large_image
+
+# Articles live in _posts and are served at /research/<slug>/
+permalink: /research/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/og/default.png }
+  - scope: { path: "", type: posts }
+    values: { layout: article }
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - PUBLISHING.md
+  - LICENSE
+  - tools
+  - vendor
+  - _templates

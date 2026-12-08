@@ -1,0 +1,8 @@
+{%- assign a = include.post -%}
+{%- assign k = site.data.kinds[a.kind] -%}
+<article class="aitem">
+  <span class="kind k-{{ a.kind }}">{{ k.label | default: a.kind }}</span>
+  <h3><a href="{{ a.url | relative_url }}">{{ a.title }}</a></h3>
+  <p>{{ a.description }}</p>
+  <p class="meta"><time datetime="{{ a.date | date_to_xmlschema }}">{{ a.date | date: "%-d %B %Y" }}</time>{% if a.experiment_date %} · experiment run {{ a.experiment_date | date: "%B %Y" }}{% endif %}{% if a.spend %} · {{ a.spend }} API spend{% endif %}</p>
+</article>

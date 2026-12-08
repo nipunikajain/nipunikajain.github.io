@@ -1,0 +1,37 @@
+---
+layout: page
+title: Engineering Intelligence
+eyebrow: Publication series
+subtitle: >-
+  From language models to agentic systems. An ongoing independent investigation
+  into how AI models are built, trained, optimized and used to construct
+  intelligent systems.
+description: >-
+  Engineering Intelligence: an independent series by Nipunika Jain on language
+  model architecture, training, inference, agents and evaluation.
+permalink: /engineering-intelligence/
+---
+<section>
+  <p class="sec-intro" style="margin-top:0">The series combines first-principles learning, hands-on implementation, controlled experiments and technical writing. It is organised into five tracks. The topic lists show where I am heading. They are a roadmap, and only the linked articles are finished work.</p>
+  {% include tracks.html %}
+</section>
+
+<section id="published">
+  <div class="sec-head"><h2>Published in this series</h2><a class="more" href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
+  <div class="alist">
+    {% assign n = 0 %}
+    {% for post in site.posts %}{% if post.track %}{% assign n = n | plus: 1 %}{% include article-item.html post=post %}{% endif %}{% endfor %}
+    {% if n == 0 %}<p class="sec-intro">Nothing published yet.</p>{% endif %}
+  </div>
+</section>
+
+<section id="resources">
+  <div class="sec-head"><h2>What I am learning from</h2></div>
+  <p class="sec-intro" style="margin-top:0">These are study materials. They are not affiliations or completed credentials.</p>
+  <ul class="legend-list" style="margin-top:0">
+    <li><b>Stanford CS336: Language Modeling from Scratch.</b> Public course materials. My assignment solutions stay private.</li>
+    <li><b>Sebastian Raschka, <i>Build a Reasoning Model (From Scratch)</i>.</b> Manning.</li>
+    <li><b>Han Yu, LLM Architecture Refresh.</b></li>
+    <li><b>Original papers and technical documentation</b>, cited in each article.</li>
+  </ul>
+</section>

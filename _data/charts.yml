@@ -1,0 +1,63 @@
+# Chart data shared by the homepage and the articles.
+# Every number here is traced to a source file in
+# github.com/nipunikajain/agent-harness-experiments (see each `source`).
+
+tokenpilot_cost:
+  title: Cost per five-task run, three configurations
+  sub: "Claude Haiku 4.5 · 4-hop retrieval task · mean of 3 seeds · USD"
+  source: experiments/2026-07-tokenpilot/notes.md
+  max: 0.16
+  rows:
+    - { label: "No caching", note: "the paper's reference arm", value: 0.15286, display: "$0.1529" }
+    - { label: "Standard prompt caching", note: "the baseline I added", value: 0.06505, display: "$0.0651" }
+    - { label: "Caching + TokenPilot", value: 0.04676, display: "$0.0468" }
+
+tokenpilot_stress:
+  title: Cost per run as observation reduction gets more aggressive
+  sub: "Truncation budget per tool observation · mean of 3 seeds · USD"
+  source: experiments/2026-07-tokenpilot/results/stress_reduction.json
+  max: 0.07
+  rows:
+    - { label: "600 characters", note: "default · 0 recovery calls", value: 0.02181, display: "$0.0218" }
+    - { label: "130 characters", note: "cuts the answer · 20 recovery calls", value: 0.06387, display: "$0.0639" }
+    - { label: "70 characters", note: "20 recovery calls", value: 0.06673, display: "$0.0667" }
+    - { label: "35 characters", note: "20 recovery calls", value: 0.06611, display: "$0.0661" }
+
+harness_tokens:
+  title: Tokens used, structured harness ÷ single-session loop
+  sub: "Mean tokens per run. 1.0× would mean no overhead."
+  source: experiments/2026-06-*/notes.md and 2026-06-db-harness/results.csv
+  max: 10
+  rows:
+    - { label: "10 small functions", note: "Sonnet 4.6 · n=3", value: 9.25, display: "9.3×" }
+    - { label: "20 small functions, 80k cap", note: "Haiku 4.5 · n=3", value: 6.85, display: "6.9×" }
+    - { label: "SQL engine, 30 features", note: "Sonnet 4.6 · n=2", value: 1.93, display: "1.9×" }
+    - { label: "SQL engine, 30 features", note: "Haiku 4.5 · n=4 · both arms hit the cap", value: 0.96, display: "0.96×" }
+
+harness_quality:
+  title: Features passed, share of the task
+  sub: "Mean across seeds. Same model, tools and token budget in both arms."
+  source: experiments/2026-06-*/notes.md and 2026-06-db-harness/results.csv
+  max: 100
+  legend: ["Single-session loop", "Structured harness"]
+  groups:
+    - label: "10 small functions"
+      note: "Sonnet 4.6 · n=3"
+      rows:
+        - { value: 100, display: "10 / 10" }
+        - { value: 100, display: "10 / 10" }
+    - label: "20 small functions, 80k cap"
+      note: "Haiku 4.5 · n=3"
+      rows:
+        - { value: 100, display: "20 / 20" }
+        - { value: 38.3, display: "7.7 / 20" }
+    - label: "SQL engine, 30 features"
+      note: "Sonnet 4.6 · n=2"
+      rows:
+        - { value: 100, display: "30 / 30" }
+        - { value: 98.3, display: "29.5 / 30" }
+    - label: "SQL engine, 30 features"
+      note: "Haiku 4.5 · n=4"
+      rows:
+        - { value: 64.2, display: "19.3 / 30" }
+        - { value: 40.8, display: "12.3 / 30" }

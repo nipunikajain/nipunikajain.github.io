@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Social preview card, 1200x630. Rendered to PNG by tools/make-og.sh.
+     Query string: ?kicker=...&title=...&foot=... -->
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1200px;height:630px;background:#fcfcfa;color:#16181d;font-family:Inter,system-ui,sans-serif}
+  .card{box-sizing:border-box;width:1200px;height:630px;padding:72px 80px;display:flex;flex-direction:column;border-top:10px solid #1b5fc0}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#666b78}
+  h1{font-size:64px;line-height:1.08;letter-spacing:-.03em;margin:28px 0 0;font-weight:700;max-width:1000px}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;font-size:26px;color:#454a55}
+  .foot b{color:#16181d;font-weight:700}
+</style></head>
+<body><div class="card">
+  <div class="kicker" id="k"></div>
+  <h1 id="t"></h1>
+  <div class="foot"><span><b>Nipunika Jain</b></span><span id="f">nipunikajain.github.io</span></div>
+</div>
+<script>
+  var q=new URLSearchParams(location.search);
+  document.getElementById('k').textContent=q.get('kicker')||'Research';
+  document.getElementById('t').textContent=q.get('title')||'';
+  if(q.get('foot'))document.getElementById('f').textContent=q.get('foot');
+  var t=document.getElementById('t');if(t.textContent.length>70)t.style.fontSize='54px';
+</script></body></html>

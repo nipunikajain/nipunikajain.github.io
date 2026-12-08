@@ -1,0 +1,77 @@
+---
+layout: page
+title: Making an enterprise AI agent's quality measurable
+eyebrow: Case study · Infoblox · Oct–Dec 2026
+subtitle: >-
+  Anecdotes and one aggregate score could not say whether the assistant was
+  getting better. I rebuilt how quality is measured, diagnosed and decided on.
+description: >-
+  A product case study on agent quality: a weekly evaluation loop, expert-approved
+  ground truth, failure attribution by system layer and fair benchmarking.
+permalink: /work/agent-quality/
+---
+<section>
+  <div class="two" style="align-items:center">
+    <div>
+      <p class="sec-intro" style="margin:0">Ten initiatives across six workstreams, with their status stated plainly. This is professional product work, not independent research, and the outcomes are a team's.</p>
+      <div class="sbar" aria-hidden="true"><i class="s-done"></i><i class="s-done"></i><i class="s-agreed"></i><i class="s-prog"></i><i class="s-prog"></i><i class="s-prog"></i><i class="s-prog"></i><i class="s-prop"></i><i class="s-prop"></i><i class="s-prop"></i></div>
+      <div class="sleg"><span class="s-done"><b>2</b> delivered</span><span class="s-agreed"><b>1</b> agreed</span><span class="s-prog"><b>4</b> in progress</span><span class="s-prop"><b>3</b> proposed</span></div>
+    </div>
+    <div class="loop">
+      {% include eval-loop.svg %}
+      <p class="meta" style="text-align:center;margin-top:4px">Real production questions in. Regression tests out. Proposed, pilot being scoped.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Six workstreams</h2></div>
+  <div class="pillars">
+    <div class="pl"><span class="st s-done">Delivered</span><h4>Quality intelligence</h4><p>Production traces and service-level indicators, reported to the field.</p></div>
+    <div class="pl"><span class="st s-prop">Proposed</span><h4>Evaluation engineering</h4><p>Ground truth you can trust and tests you can repeat.</p></div>
+    <div class="pl"><span class="st s-prog">In progress</span><h4>Root cause management</h4><p>Every failure attributed to the right layer and owning team.</p></div>
+    <div class="pl"><span class="st s-prog">In progress</span><h4>Agent behaviour and safety</h4><p>Consistent answers, entity resolution, guardrail refusals.</p></div>
+    <div class="pl"><span class="st s-agreed">Agreed</span><h4>Performance benchmarking</h4><p>Models and harnesses compared under controlled conditions.</p></div>
+    <div class="pl"><span class="st s-prop">Proposed</span><h4>Customer feedback loop</h4><p>Field signals become fixes, regression tests and roadmap.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div>
+      <div class="sec-head"><h2>What I challenged</h2></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Evaluation standards">
+      <table>
+        <thead><tr><th>Common eval shortcut</th><th>The standard I set</th></tr></thead>
+        <tbody>
+          <tr><td>The agent's majority answer as the answer key</td><td><b>Expert-approved ground truth</b></td></tr>
+          <tr><td>Scoring before checking the data exists</td><td><b>Validate data and setup first</b></td></tr>
+          <tr><td>Synthetic test questions</td><td><b>Real production questions, rephrased</b></td></tr>
+          <tr><td>One run per question</td><td><b>Repeated runs, consistency and pass@k</b></td></tr>
+          <tr><td>A binary LLM judge</td><td><b>Automated scoring plus expert review</b></td></tr>
+          <tr><td>Grading the tool path</td><td><b>Grading the final answer</b></td></tr>
+          <tr><td>"Failed", with no owner</td><td><b>Every failure classified and routed</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head"><h2>A wrong answer is a symptom, not a diagnosis</h2></div>
+      <div class="layers">
+        <div><b>Data</b>A record is missing or broken at the source</div>
+        <div><b>Conflicting sources</b>Two systems disagree on a count or time window</div>
+        <div><b>Tool catalog</b>A vague description sends the agent to the wrong tool</div>
+        <div><b>Retrieval</b>Missing filters or truncated results</div>
+        <div><b>Agent or harness</b>Wrong reasoning or tool use on valid data</div>
+        <div><b>Environment</b>Misconfigured tenant or rate limits</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cols">
+    <div><h3>Fair benchmarks</h3><p>Challenged a speed-only comparison of two agent harnesses. Benchmark reports now get PM and engineering review before they reach executives. Five controls: correctness, comparability, execution, latency split by stage, and decision relevance.</p></div>
+    <div><h3>Early signal</h3><p>Fewer unanswered questions and platform errors in production after the November release. Field teams called the answers demo-ready. A team result. My part was making it visible. No measured before-and-after figure is claimed here.</p></div>
+  </div>
+</section>
