@@ -3,8 +3,8 @@
   chart: title, sub, max, legend[2], groups[{label, note, rows[2]{value, display}}]
 {%- endcomment -%}
 {%- assign c = include.chart -%}
-<figure class="chart" role="group" aria-label="{{ c.title }}">
-  <figcaption><b>{{ c.title }}</b>{% if c.sub %}<span>{{ c.sub }}</span>{% endif %}</figcaption>
+<figure class="chart{% if include.compact %} compact{% endif %}" role="group" aria-label="{{ c.title }}">
+  <figcaption><b>{{ c.title }}</b>{% if c.sub %}{% unless include.compact %}<span>{{ c.sub }}</span>{% endunless %}{% endif %}</figcaption>
   <div class="legend">{% for l in c.legend %}<span>{{ l }}</span>{% endfor %}</div>
   <div class="bars">
     {%- for g in c.groups -%}
@@ -19,5 +19,5 @@
     {%- endfor -%}
   </div>
   {% if include.note %}<p class="note">{{ include.note }}</p>{% endif %}
-  {% if c.source %}<p class="src">Source: {{ c.source }}</p>{% endif %}
+  {% if c.source %}{% unless include.compact %}<p class="src">Source: {{ c.source }}</p>{% endunless %}{% endif %}
 </figure>
