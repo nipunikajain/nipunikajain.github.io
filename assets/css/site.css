@@ -174,8 +174,6 @@ main section:first-child{border-top:0}
 .track .state.has{color:var(--ok)}
 .track ul{margin:0;padding:0;list-style:none;font-size:13px;color:var(--faint);display:grid;gap:3px}
 .track .pub{margin:0 0 12px;padding:0;list-style:none;font-size:13.5px;display:grid;gap:6px}
-.resources{font-size:14.5px;color:var(--dim);margin-top:20px;max-width:760px}
-.resources b{color:var(--fg);font-weight:600}
 
 /* ---- rows: work, projects, experience ---- */
 .rows{display:grid;margin-top:8px}
