@@ -1,0 +1,52 @@
+---
+layout: page
+title: Research
+eyebrow: Independent investigations
+subtitle: >-
+  Experiments I designed and ran, and published claims I re-tested. Small in
+  scale, controlled, and written up with the results that did not hold.
+description: >-
+  Independent AI experiments by Nipunika Jain: a TokenPilot cost reproduction
+  with a prompt-caching baseline, and a structured agent harness comparison.
+permalink: /research/
+---
+<section>
+  <div class="alist">
+    {% for post in site.posts %}{% include article-item.html post=post %}{% endfor %}
+  </div>
+</section>
+
+<section id="how">
+  <div class="sec-head"><h2>How these are run</h2></div>
+  <div class="cols">
+    <div><h3>One variable</h3><p>Each experiment has a baseline config and an intervention config that differ in a single field. Model, task, tools, seeds and budget are held fixed.</p></div>
+    <div><h3>Recorded runs</h3><p>A shared runner executes every seed and records the git commit, Python environment and resolved config beside the results.</p></div>
+    <div><h3>Hard spend cap</h3><p>A file-backed kill-switch stops a sweep before it can exceed its budget. Total API spend across the four experiments below is $14.80.</p></div>
+    <div><h3>Stated limits</h3><p>Sample sizes are small, between two and four seeds per arm. Every write-up says what the result does not show and what would change the conclusion.</p></div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="sec-head"><h2>Experiment log</h2><a class="more" href="https://github.com/nipunikajain/agent-harness-experiments">Repository ↗</a></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Experiment log">
+  <table>
+    <thead><tr><th>Date</th><th>What was tested</th><th>Setup</th><th>Outcome</th><th class="r">Spend</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>2026-07-08</td><td>TokenPilot context management against a prompt-caching baseline</td><td>Haiku 4.5 · 3 arms · n=3</td><td>Reproduced against the paper's baseline (−69.4%). Net of caching, −28.1%.</td><td class="r">$1.64</td><td><a href="https://github.com/nipunikajain/agent-harness-experiments/blob/master/experiments/2026-07-tokenpilot/notes.md">notes ↗</a></td></tr>
+      <tr><td>2026-06-16</td><td>Structured harness on a 30-feature SQL engine</td><td>Haiku 4.5 n=4 · Sonnet 4.6 n=2</td><td>No benefit observed. Zero regressions in all 12 runs, so the mechanism under test never engaged.</td><td class="r">$11.46</td><td><a href="https://github.com/nipunikajain/agent-harness-experiments/blob/master/experiments/2026-06-db-harness/notes.md">notes ↗</a></td></tr>
+      <tr><td>2026-06-15</td><td>Structured harness, 20 functions under an 80k-token cap</td><td>Haiku 4.5 · n=3</td><td>Negative. Structured passed 7.7 of 20, the simple loop 20 of 20.</td><td class="r">$0.55</td><td><a href="https://github.com/nipunikajain/agent-harness-experiments/blob/master/experiments/2026-06-agent-harness-stress/notes.md">notes ↗</a></td></tr>
+      <tr><td>2026-06-15</td><td>Structured harness, 10 small functions</td><td>Sonnet 4.6 · n=3</td><td>Null on quality (10 of 10 both arms). Structured used 9.3× the tokens.</td><td class="r">$1.15</td><td><a href="https://github.com/nipunikajain/agent-harness-experiments/blob/master/experiments/2026-06-agent-harness/notes.md">notes ↗</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="provenance">
+  <div class="sec-head"><h2>What is mine and what is not</h2></div>
+  <ul class="legend-list" style="margin-top:0">
+    <li><span class="kind k-external">Discovered</span><br>Papers and tools on the <a href="https://nipunikajain.github.io/agent-harness-experiments/">Agent Research Radar</a>. Written by other people and proposed by an automated scout. Untested unless listed above.</li>
+    <li><span class="kind k-review">Reviewed</span><br>Papers I have read closely and summarised, with no new results. None published here yet.</li>
+    <li><span class="kind k-reproduction">Reproduced</span><br>Published claims I re-tested with my own implementation and setup.</li>
+    <li><span class="kind k-experiment">Conducted</span><br>Experiments I designed and ran to test a claim that had no published numbers.</li>
+  </ul>
+</section>

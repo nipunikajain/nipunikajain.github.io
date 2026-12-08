@@ -1,0 +1,18 @@
+{%- comment -%}
+  Horizontal bar chart. Usage: {% include bars.html chart=site.data.charts.tokenpilot_cost %}
+  chart: title, sub, max, rows[{label, note, value, display}], note (optional), source (optional)
+{%- endcomment -%}
+{%- assign c = include.chart -%}
+<figure class="chart" role="group" aria-label="{{ c.title }}">
+  <figcaption><b>{{ c.title }}</b>{% if c.sub %}<span>{{ c.sub }}</span>{% endif %}</figcaption>
+  <div class="bars">
+    {%- for r in c.rows -%}
+    {%- assign w = r.value | times: 100.0 | divided_by: c.max -%}
+    <span class="k">{{ r.label }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</span>
+    <span class="t" title="{{ r.label }}: {{ r.display }}"><i style="width:{{ w | round: 2 }}%"></i></span>
+    <span class="n">{{ r.display }}</span>
+    {%- endfor -%}
+  </div>
+  {% if include.note %}<p class="note">{{ include.note }}</p>{% endif %}
+  {% if c.source %}<p class="src">Source: {{ c.source }}</p>{% endif %}
+</figure>

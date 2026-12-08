@@ -1,0 +1,22 @@
+{%- comment -%}
+  The five Engineering Intelligence tracks. Published articles come from posts
+  whose front matter has `track: <id>`. Topics are a roadmap, not finished work.
+{%- endcomment -%}
+<div class="tracks">
+  {%- for t in site.data.series -%}
+  {%- assign pubs = site.posts | where: "track", t.id -%}
+  <div class="track" id="{{ t.id }}">
+    <h3>{{ t.title }}</h3>
+    {%- if pubs.size > 0 -%}
+    <div class="state has">{{ pubs.size }} published</div>
+    <ul class="pub">{% for p in pubs %}<li><a href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title }}</a></li>{% endfor %}</ul>
+    {%- else -%}
+    <div class="state">Planned · nothing published yet</div>
+    {%- endif -%}
+    {%- unless include.compact -%}
+    <div class="meta" style="margin-bottom:6px">Topics I intend to cover</div>
+    <ul>{% for topic in t.topics %}<li>{{ topic }}</li>{% endfor %}</ul>
+    {%- endunless -%}
+  </div>
+  {%- endfor -%}
+</div>

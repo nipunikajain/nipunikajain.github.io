@@ -1,0 +1,25 @@
+# Builds the site with the same builder GitHub Pages uses and checks the output.
+# It never deploys. Publishing still happens when main is pushed.
+name: Build check
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check links, metadata and article front matter
+        run: python3 tools/check_site.py _site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 7

@@ -1,0 +1,13 @@
+# The four kinds of research content on this site. Used for labels and the legend.
+reproduction:
+  label: Reproduction
+  blurb: A published claim that I re-tested myself.
+experiment:
+  label: Experiment
+  blurb: An experiment I designed and ran.
+review:
+  label: Paper review
+  blurb: A paper I read closely and summarised. No new results.
+explainer:
+  label: Explainer
+  blurb: A first-principles write-up of how something works.

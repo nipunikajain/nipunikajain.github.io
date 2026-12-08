@@ -1,0 +1,17 @@
+# Engineering Intelligence: the five tracks. `topics` is a learning roadmap,
+# not a list of finished work. Articles attach themselves with `track: <id>`.
+- id: architecture
+  title: Language Model Architecture
+  topics: [Tokenization, Embeddings, Attention, Transformer architectures, Mixture of Experts, Positional encoding]
+- id: training
+  title: Training and Post-Training
+  topics: [Pretraining, Supervised fine-tuning, LoRA and QLoRA, Preference optimization, RLHF, DPO and GRPO, Distillation]
+- id: inference
+  title: Inference Engineering
+  topics: [KV caching, FlashAttention, Quantization, Inference-time scaling, Model serving, Compute and memory requirements]
+- id: agents
+  title: Agent Intelligence
+  topics: [Agent execution harnesses, Tool calling, Context engineering, Memory architectures, Planning and orchestration, Agent reliability, Multi-agent systems]
+- id: evaluation
+  title: Research and Evaluation
+  topics: [Controlled experiments, Paper reproductions, Ablation studies, Benchmarking, Statistical analysis, Capability regressions, Cost-quality trade-offs]

@@ -1,0 +1,23 @@
+{%- comment -%}
+  Two-series grouped bars. Usage: {% include paired-bars.html chart=site.data.charts.harness_quality %}
+  chart: title, sub, max, legend[2], groups[{label, note, rows[2]{value, display}}]
+{%- endcomment -%}
+{%- assign c = include.chart -%}
+<figure class="chart" role="group" aria-label="{{ c.title }}">
+  <figcaption><b>{{ c.title }}</b>{% if c.sub %}<span>{{ c.sub }}</span>{% endif %}</figcaption>
+  <div class="legend">{% for l in c.legend %}<span>{{ l }}</span>{% endfor %}</div>
+  <div class="bars">
+    {%- for g in c.groups -%}
+    <span class="k">{{ g.label }}{% if g.note %}<small>{{ g.note }}</small>{% endif %}</span>
+    <span class="pair">
+      {%- for r in g.rows -%}
+      {%- assign w = r.value | times: 100.0 | divided_by: c.max -%}
+      <span class="t" title="{{ c.legend[forloop.index0] }}: {{ r.display }}"><i class="s{{ forloop.index }}" style="width:{{ w | round: 2 }}%"></i></span>
+      {%- endfor -%}
+    </span>
+    <span class="pairn">{% for r in g.rows %}<span class="n">{{ r.display }}</span>{% endfor %}</span>
+    {%- endfor -%}
+  </div>
+  {% if include.note %}<p class="note">{{ include.note }}</p>{% endif %}
+  {% if c.source %}<p class="src">Source: {{ c.source }}</p>{% endif %}
+</figure>
