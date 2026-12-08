@@ -1,0 +1,118 @@
+---
+layout: page
+title: Work
+eyebrow: AI products and results
+subtitle: >-
+  What I shipped, at what stage, and the number it moved.
+description: >-
+  Selected AI product work by Nipunika Jain: guardrails, an MCP agent endpoint,
+  AI cost modelling, a forecasting product and enterprise RAG, plus side projects.
+permalink: /work/
+---
+<section>
+  <a class="banner" href="{{ '/work/agent-quality/' | relative_url }}">
+    <div>
+      <span class="eyebrow">Case study · Infoblox</span>
+      <h3>Making an enterprise AI agent's quality measurable</h3>
+      <p>How I rebuilt the way an assistant's quality is measured, diagnosed and decided on.</p>
+      <span class="go">Read the case study →</span>
+    </div>
+    <div class="loop">{% include eval-loop.svg %}</div>
+  </a>
+</section>
+
+<section id="products">
+  <div class="sec-head"><h2>Products and results</h2></div>
+  <div class="rows">
+    <div class="row">
+      <div><span class="stage">Production</span></div>
+      <div>
+        <h3>Guardrails for an enterprise AI assistant</h3>
+        <div class="where">Infoblox · 2026</div>
+        <p>A context-blind guardrail was blocking legitimate requests and missing risky ones. I specified a two-pass, context-aware classifier and drove it from proof of concept to production enforcement with engineering, data and security.</p>
+      </div>
+      <div class="num">74→94%<small>block accuracy</small></div>
+    </div>
+    <div class="row">
+      <div><span class="stage">Proof of concept</span></div>
+      <div>
+        <h3>MCP endpoint for customer agent stacks</h3>
+        <div class="where">Infoblox · 2026</div>
+        <p>Defined the tool contracts, execution flows, per-user authorization and human-approved writes that let a customer's own agents call the assistant. Validated end to end in a security-operations proof of concept on Kubernetes.</p>
+      </div>
+      <div class="num">MCP<small>platform interoperability</small></div>
+    </div>
+    <div class="row">
+      <div><span class="stage">Internal analysis</span></div>
+      <div>
+        <h3>Customer-level AI cost-to-serve model</h3>
+        <div class="where">Infoblox · 2026</div>
+        <p>Nobody could say what a customer's AI usage cost to serve. I built the first customer-level inference cost model across cloud and on-premises deployments. It exposed attribution gaps and informed pricing, packaging and margin decisions.</p>
+      </div>
+      <div class="num">1st<small>customer-level cost model</small></div>
+    </div>
+    <div class="row">
+      <div><span class="stage">Commercial outcome</span></div>
+      <div>
+        <h3>Self-serve AI forecasting product, zero to one</h3>
+        <div class="where">Aioneers · 2021–22</div>
+        <p>Led discovery with four domain analysts, scoped the ML-powered MVP, trained the LightGBM models and onboarded the first client. Time-to-value fell from six weeks to five days.</p>
+      </div>
+      <div class="num">€200K<small>ARR</small></div>
+    </div>
+    <div class="row">
+      <div><span class="stage">Production</span></div>
+      <div>
+        <h3>Enterprise RAG and MLOps infrastructure</h3>
+        <div class="where">Deloitte · 2022–24</div>
+        <p>Took retrieval-augmented generation from concept to scaled deployment for banking and pharma clients, leading three engineers. Defined and drove delivery of training and inference pipelines, drift detection and CI/CD for model deployment.</p>
+      </div>
+      <div class="num">4 weeks<small>concept to scaled deployment</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head">
+    <h2>Side projects</h2>
+    <a class="more" href="https://github.com/nipunikajain">GitHub →</a>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <div><span class="stage">In use</span></div>
+      <div>
+        <h3><a href="https://github.com/nipunikajain/agent-harness-experiments">agent-harness-experiments</a></h3>
+        <div class="where">Python · Anthropic API · Modal</div>
+        <p>The runner behind the research above. An experiment is a folder with a baseline config and an intervention config that differ in one field. The runner executes seeds, records the git commit, environment and resolved config, and enforces a hard spend cap.</p>
+      </div>
+      <div class="num">4<small>experiments logged</small></div>
+    </div>
+    <div class="row">
+      <div><span class="stage">Prototype</span></div>
+      <div>
+        <h3><a href="https://github.com/nipunikajain/comp-intel-agent">Competitive Intel Agent</a></h3>
+        <div class="where">Python · FastAPI · LangGraph · React</div>
+        <p>A company URL in. Competitors, a market landscape, feature comparisons and pricing analysis out. An agentic workflow built to replace a manual research process.</p>
+      </div>
+      <div class="num">&nbsp;</div>
+    </div>
+    <div class="row">
+      <div><span class="stage">Template</span></div>
+      <div>
+        <h3><a href="https://github.com/nipunikajain/yoke">Yoke</a></h3>
+        <div class="where">Shell · Claude Code · Codex</div>
+        <p>One harness for two coding agents: shared instructions, skills, hooks and a handoff protocol, so work can move between Claude Code and Codex without re-briefing.</p>
+      </div>
+      <div class="num">&nbsp;</div>
+    </div>
+    <div class="row">
+      <div><span class="stage">In progress</span></div>
+      <div>
+        <h3><a href="https://github.com/nipunikajain/mcp-harness">mcp-harness</a></h3>
+        <div class="where">Python · Model Context Protocol</div>
+        <p>Point it at an API and get a tested MCP server. An initial server and client prototype demonstrates tool discovery and invocation. Real API connectivity, authentication and validation are next.</p>
+      </div>
+      <div class="num">&nbsp;</div>
+    </div>
+  </div>
+</section>

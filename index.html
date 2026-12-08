@@ -1,305 +1,95 @@
 ---
 layout: default
 description: >-
-  Nipunika Jain. Senior AI Product Manager at Infoblox. I build AI products and
-  run independent experiments on agent harnesses, context management and
+  Nipunika Jain. Senior AI Product Manager at Infoblox. I ship AI agent products
+  and run independent experiments on agent harnesses, context management and
   inference cost.
 ---
-<div class="wrap">
+<div class="glow" aria-hidden="true"></div>
+<div class="wrap home">
 
 <section class="hero" id="about">
   <div>
-    <span class="eyebrow">Senior AI Product Manager, Infoblox · Vancouver</span>
+    <p class="eyebrow">AI Product Manager · Applied AI Research &amp; Engineering</p>
     <h1>Nipunika Jain</h1>
-    <p class="tagline">AI Product Manager · Applied AI Research &amp; Engineering</p>
-    <p class="intro">I build AI products and investigate the systems that make them work. My interests span language model architecture, training and post-training, agentic systems, evaluations and inference economics.</p>
-    <p class="intro">I am a Senior AI Product Manager at Infoblox, with over a decade across software engineering, data science and product. Alongside that work I run independent experiments, reproduce published findings and write up the trade-offs, including the results that did not hold.</p>
+    <p class="lead">I ship AI agent products at Infoblox, and I run my own experiments to test the claims behind them.</p>
     <div class="cta">
-      <a class="btn primary" href="{{ '/research/' | relative_url }}">Explore my research</a>
-      <a class="btn" href="#projects">View engineering projects</a>
-      <a class="btn" href="https://github.com/nipunikajain">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/nipunikajain">LinkedIn</a>
+      <a class="btn primary" href="{{ '/research/' | relative_url }}">Research</a>
+      <a class="btn" href="{{ '/work/' | relative_url }}">Work</a>
       <a class="btn" href="https://github.com/nipunikajain/NipunikaJain/raw/main/Nipunika_Jain_CV.pdf">Résumé</a>
+      <a class="plain" href="https://github.com/nipunikajain">GitHub</a>
+      <a class="plain" href="https://www.linkedin.com/in/nipunikajain">LinkedIn</a>
     </div>
   </div>
-  <img src="{{ '/img/portrait.jpg' | relative_url }}" alt="Portrait of Nipunika Jain" width="190" height="190">
-</section>
-
-<section id="research">
-  <div class="sec-head">
-    <h2>Research and technical investigations</h2>
-    <a class="more" href="{{ '/research/' | relative_url }}">All research →</a>
-  </div>
-  <p class="sec-intro">Independent experiments, run on my own time and budget. Each one changes a single variable against a stated baseline, publishes its configs and lists what it cannot show.</p>
-
-  <article class="feature">
-    <div>
-      <span class="kind k-reproduction">Reproduction, with an added baseline</span>
-      <h3><a href="{{ '/research/tokenpilot-prompt-caching-baseline/' | relative_url }}">How much of TokenPilot's cost saving is prompt caching?</a></h3>
-      <p>The TokenPilot paper reports 56–87% lower agent cost against an agent with no context management. I re-tested the mechanism on Claude Haiku 4.5 and added the arm the comparison leaves out: an agent that already uses standard prompt caching.</p>
-      <p class="finding">The combined saving reproduced at 69.4%. Measured against the caching baseline, TokenPilot's own contribution was 28.1%.</p>
-      <a class="read" href="{{ '/research/tokenpilot-prompt-caching-baseline/' | relative_url }}">Read the investigation →</a>
-    </div>
-    {% include bars.html chart=site.data.charts.tokenpilot_cost note="Accuracy was 5 of 5 tasks on every seed in all three arms. That holds for this task only." %}
-  </article>
-
-  <article class="feature">
-    <div>
-      <span class="kind k-experiment">Experiment, three task scales</span>
-      <h3><a href="{{ '/research/structured-agent-harness/' | relative_url }}">Does a structured agent harness beat a single-session loop?</a></h3>
-      <p>Three experiments compared a one-feature-per-session harness with a plain single-session loop, under the same model, tools and token budget, on tasks from ten small functions up to a 30-feature SQL engine.</p>
-      <p class="finding">The structured harness never passed more features on average. Under a tight budget it passed 7.7 of 20 where the simple loop passed all 20. These tasks did not reach the long-horizon regime the harness is designed for.</p>
-      <a class="read" href="{{ '/research/structured-agent-harness/' | relative_url }}">Read the investigation →</a>
-    </div>
-    {% include paired-bars.html chart=site.data.charts.harness_quality %}
-  </article>
-</section>
-
-<section id="engineering-intelligence">
-  <div class="sec-head">
-    <h2>Engineering Intelligence</h2>
-    <a class="more" href="{{ '/engineering-intelligence/' | relative_url }}">About the series →</a>
-  </div>
-  <p class="sec-intro"><b>From language models to agentic systems.</b> An ongoing independent investigation into how AI models are built, trained, optimized and used to construct intelligent systems. Five tracks. Two have published work so far.</p>
-  {% include tracks.html compact=true %}
+  <img src="{{ '/img/portrait.jpg' | relative_url }}" alt="Portrait of Nipunika Jain" width="260" height="260">
 </section>
 
 <section id="work">
   <div class="sec-head">
-    <h2>Selected AI products and results</h2>
-    <a class="more" href="#experience">Full experience ↓</a>
+    <h2>Shipped</h2>
+    <a class="more" href="{{ '/work/' | relative_url }}">All work →</a>
   </div>
-
-  <div class="stats" id="results">
-    <div class="stat"><div class="n">74→94%</div><div class="l">AI guardrail block accuracy, proof of concept to production</div><div class="c">Infoblox</div></div>
-    <div class="stat"><div class="n">€200K</div><div class="l">ARR from a self-serve forecasting product shipped from zero to one</div><div class="c">Aioneers</div></div>
-    <div class="stat"><div class="n">22→70%</div><div class="l">forecast accuracy across 1,000 product time series</div><div class="c">Aioneers</div></div>
-    <div class="stat"><div class="n">30×</div><div class="l">faster API responses after a gRPC migration across eight APIs</div><div class="c">Deloitte</div></div>
-    <div class="stat"><div class="n">11→5%</div><div class="l">unclassified complaints in a regulated pipeline, with a labelled eval set</div><div class="c">Deloitte</div></div>
+  <div class="metrics" id="results">
+    <div class="metric"><div class="n">74<i aria-hidden="true">→</i><span class="vh"> to </span>94%</div><div class="l">AI guardrail accuracy, to production</div><div class="c">Infoblox</div></div>
+    <div class="metric"><div class="n">€200K</div><div class="l">ARR from a product built zero to one</div><div class="c">Aioneers</div></div>
+    <div class="metric"><div class="n">22<i aria-hidden="true">→</i><span class="vh"> to </span>70%</div><div class="l">Forecast accuracy, 1,000 time series</div><div class="c">Aioneers</div></div>
+    <div class="metric"><div class="n">30×</div><div class="l">Faster APIs after a gRPC migration</div><div class="c">Deloitte</div></div>
   </div>
+</section>
 
-  <div class="teaser" id="quality">
+<section id="research">
+  <div class="sec-head">
+    <h2>Research</h2>
+    <a class="more" href="{{ '/research/' | relative_url }}">All research →</a>
+  </div>
+  <div class="rcards">
+    <article class="rcard">
+      <span class="kind k-reproduction">Reproduction</span>
+      <h3><a href="{{ '/research/tokenpilot-prompt-caching-baseline/' | relative_url }}">How much of TokenPilot's cost saving is just prompt caching?</a></h3>
+      {% include bars.html chart=site.data.charts.tokenpilot_cost compact=true %}
+      <p class="take"><b>69.4%</b> cheaper in total. Only <b>28.1%</b> once the baseline already caches.</p>
+    </article>
+    <article class="rcard">
+      <span class="kind k-experiment">Experiment</span>
+      <h3><a href="{{ '/research/structured-agent-harness/' | relative_url }}">Does a structured agent harness beat a single-session loop?</a></h3>
+      {% include paired-bars.html chart=site.data.charts.harness_quality compact=true %}
+      <p class="take"><b>No</b>, on three tasks. It passed <b>7.7 of 20</b> under a tight budget. The loop passed all 20.</p>
+    </article>
+  </div>
+</section>
+
+<section id="case-study">
+  <a class="banner" id="quality" href="{{ '/work/agent-quality/' | relative_url }}">
     <div>
-      <span class="eyebrow">Case study · Infoblox · Oct–Dec 2026</span>
+      <span class="eyebrow">Case study · Infoblox</span>
       <h3>Making an enterprise AI agent's quality measurable</h3>
-      <p>Anecdotes and one aggregate score could not say whether the assistant was getting better. I rebuilt how quality is measured, diagnosed and decided on, across six workstreams.</p>
-      <div class="sbar" aria-hidden="true"><i class="s-done"></i><i class="s-done"></i><i class="s-agreed"></i><i class="s-prog"></i><i class="s-prog"></i><i class="s-prog"></i><i class="s-prog"></i><i class="s-prop"></i><i class="s-prop"></i><i class="s-prop"></i></div>
-      <div class="sleg"><span class="s-done"><b>2</b> delivered</span><span class="s-agreed"><b>1</b> agreed</span><span class="s-prog"><b>4</b> in progress</span><span class="s-prop"><b>3</b> proposed</span></div>
-      <p style="margin-top:18px"><a href="{{ '/work/agent-quality/' | relative_url }}">Read the case study →</a></p>
+      <span class="go">Read the case study →</span>
     </div>
     <div class="loop">{% include eval-loop.svg %}</div>
-  </div>
-
-  <div class="rows">
-    <div class="row">
-      <div><span class="stage">Production</span></div>
-      <div>
-        <h3>Guardrails for an enterprise AI assistant</h3>
-        <div class="where">Infoblox · 2026</div>
-        <p>A context-blind guardrail was blocking legitimate requests and missing risky ones. I specified a two-pass, context-aware classifier and drove it from proof of concept to production enforcement with engineering, data and security.</p>
-      </div>
-      <div class="num">74→94%<small>block accuracy</small></div>
-    </div>
-    <div class="row">
-      <div><span class="stage">Proof of concept</span></div>
-      <div>
-        <h3>MCP endpoint for customer agent stacks</h3>
-        <div class="where">Infoblox · 2026</div>
-        <p>Defined the tool contracts, execution flows, per-user authorization and human-approved writes that let a customer's own agents call the assistant. Validated end to end in a security-operations proof of concept on Kubernetes.</p>
-      </div>
-      <div class="num">MCP<small>platform interoperability</small></div>
-    </div>
-    <div class="row">
-      <div><span class="stage">Internal analysis</span></div>
-      <div>
-        <h3>Customer-level AI cost-to-serve model</h3>
-        <div class="where">Infoblox · 2026</div>
-        <p>Nobody could say what a customer's AI usage cost to serve. I built the first customer-level inference cost model across cloud and on-premises deployments. It exposed attribution gaps and informed pricing, packaging and margin decisions.</p>
-      </div>
-      <div class="num">1st<small>customer-level cost model</small></div>
-    </div>
-    <div class="row">
-      <div><span class="stage">Commercial outcome</span></div>
-      <div>
-        <h3>Self-serve AI forecasting product, zero to one</h3>
-        <div class="where">Aioneers · 2021–22</div>
-        <p>Led discovery with four domain analysts, scoped the ML-powered MVP, trained the LightGBM models and onboarded the first client. Time-to-value fell from six weeks to five days.</p>
-      </div>
-      <div class="num">€200K<small>ARR</small></div>
-    </div>
-    <div class="row">
-      <div><span class="stage">Production</span></div>
-      <div>
-        <h3>Enterprise RAG and MLOps infrastructure</h3>
-        <div class="where">Deloitte · 2022–24</div>
-        <p>Took retrieval-augmented generation from concept to scaled deployment for banking and pharma clients, leading three engineers. Defined and drove delivery of training and inference pipelines, drift detection and CI/CD for model deployment.</p>
-      </div>
-      <div class="num">4 weeks<small>concept to scaled deployment</small></div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="sec-head">
-    <h2>Independent engineering projects</h2>
-    <a class="more" href="https://github.com/nipunikajain">GitHub →</a>
-  </div>
-  <div class="rows">
-    <div class="row">
-      <div><span class="stage">In use</span></div>
-      <div>
-        <h3><a href="https://github.com/nipunikajain/agent-harness-experiments">agent-harness-experiments</a></h3>
-        <div class="where">Python · Anthropic API · Modal</div>
-        <p>The runner behind the research above. An experiment is a folder with a baseline config and an intervention config that differ in one field. The runner executes seeds, records the git commit, environment and resolved config, and enforces a hard spend cap.</p>
-      </div>
-      <div class="num">4<small>experiments logged</small></div>
-    </div>
-    <div class="row">
-      <div><span class="stage">Prototype</span></div>
-      <div>
-        <h3><a href="https://github.com/nipunikajain/comp-intel-agent">Competitive Intel Agent</a></h3>
-        <div class="where">Python · FastAPI · LangGraph · React</div>
-        <p>A company URL in. Competitors, a market landscape, feature comparisons and pricing analysis out. An agentic workflow built to replace a manual research process.</p>
-      </div>
-      <div class="num">&nbsp;</div>
-    </div>
-    <div class="row">
-      <div><span class="stage">Template</span></div>
-      <div>
-        <h3><a href="https://github.com/nipunikajain/yoke">Yoke</a></h3>
-        <div class="where">Shell · Claude Code · Codex</div>
-        <p>One harness for two coding agents: shared instructions, skills, hooks and a handoff protocol, so work can move between Claude Code and Codex without re-briefing.</p>
-      </div>
-      <div class="num">&nbsp;</div>
-    </div>
-    <div class="row">
-      <div><span class="stage">In progress</span></div>
-      <div>
-        <h3><a href="https://github.com/nipunikajain/mcp-harness">mcp-harness</a></h3>
-        <div class="where">Python · Model Context Protocol</div>
-        <p>Point it at an API and get a tested MCP server. An initial server and client prototype demonstrates tool discovery and invocation. Real API connectivity, authentication and validation are next.</p>
-      </div>
-      <div class="num">&nbsp;</div>
-    </div>
-  </div>
-</section>
-
-<section id="radar">
-  <div class="sec-head">
-    <h2>Agent Research Radar</h2>
-    <a class="more" href="https://nipunikajain.github.io/agent-harness-experiments/">Open the Radar ↗</a>
-  </div>
-  <div class="radar">
-    <div>
-      <p class="notice"><b>A reading queue, not my research.</b> The papers and tools on the Radar were written by other people. An automated scout proposes them, each entry links to its original source, and its claims are untested until I run them.</p>
-      <ul class="legend-list">
-        <li><span class="kind k-external">Discovered</span><br>External work in the Radar queue. About 200 items on agents and LLM infrastructure.</li>
-        <li><span class="kind k-review">Reviewed</span><br>Papers I have read closely and summarised. None published here yet.</li>
-        <li><span class="kind k-reproduction">Reproduced</span><br>Published claims I re-tested. <a href="{{ '/research/tokenpilot-prompt-caching-baseline/' | relative_url }}">TokenPilot</a> came from the queue.</li>
-        <li><span class="kind k-experiment">Conducted</span><br>Experiments I designed and ran. <a href="{{ '/research/structured-agent-harness/' | relative_url }}">Structured harness</a>.</li>
-      </ul>
-    </div>
-    <a href="https://nipunikajain.github.io/agent-harness-experiments/"><img src="{{ '/img/radar.jpg' | relative_url }}" alt="Screenshot of the Agent Research Radar, a list of external papers grouped by category" loading="lazy"></a>
-  </div>
+  </a>
 </section>
 
 <section id="experience">
-  <div class="sec-head"><h2>Professional experience</h2></div>
-  <div class="rows">
-    <div class="row exp">
-      <div class="when">May 2026 – Present</div>
-      <div>
-        <h3 class="org"><img src="{{ '/img/logos/infoblox.png' | relative_url }}" alt="">Infoblox</h3>
-        <div class="where">Senior AI Product Manager, AI assistant and agent platform</div>
-        <ul>
-          <li>Own the AI assistant and agent platform for enterprise networking and security, from discovery through <b>GA readiness across 30+ epics</b> spanning agents, actions, guardrails and observability.</li>
-          <li>Lead <b>quality and evaluation strategy</b>: production trace analysis, expert-validated evals, failure attribution and fair model and harness benchmarking.</li>
-          <li>Took <b>guardrail block accuracy from 74% to about 94%</b> with a two-pass, context-aware classifier, proof of concept to production enforcement.</li>
-          <li>Drove an <b>MCP agent endpoint</b> for platform interoperability: tool contracts, execution flows, per-user authorization and human-approved writes.</li>
-          <li>Built the first customer-level <b>AI inference cost model</b> across cloud and on-premises deployments to inform pricing and packaging.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="row exp">
-      <div class="when">Aug 2024 – May 2026</div>
-      <div>
-        <h3 class="org"><img src="{{ '/img/logos/ubc.png' | relative_url }}" alt="">UBC Sauder School of Business</h3>
-        <div class="where">MBA, full-time</div>
-        <ul>
-          <li>Asia's Top Talent Scholarship. President, Product &amp; Service Management Club.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="row exp">
-      <div class="when">May – Jul 2025</div>
-      <div>
-        <h3 class="org"><img src="{{ '/img/logos/sage.png' | relative_url }}" alt="">Sage</h3>
-        <div class="where">Product Manager, Intelligent Time · MBA internship</div>
-        <ul>
-          <li>Led discovery and built a <b>working prototype</b> of an agentic alternative to manual time entry, validated it with customer feedback and modelled the unit economics for the business case.</li>
-          <li>Identified a way to cut competitive research from ten days to two and built a working demo of the workflow. Benchmarked 21 tools to inform the AI product roadmap.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="row exp">
-      <div class="when">2022 – 2024</div>
-      <div>
-        <h3 class="org"><img src="{{ '/img/logos/deloitte.png' | relative_url }}" alt="">Deloitte</h3>
-        <div class="where">Senior Consultant, Product &amp; AI</div>
-        <ul>
-          <li>Delivered enterprise <b>RAG from concept to scaled deployment in four weeks</b> for banking and pharma clients, leading three engineers.</li>
-          <li>Defined requirements and drove delivery of <b>end-to-end MLOps infrastructure</b>: training and inference pipelines, drift detection and CI/CD for model deployment.</li>
-          <li>Cut the unclassified complaint rate <b>from 11% to 5%</b> in a regulated pipeline with hallucination and consistency thresholds, a labelled evaluation set and prompt regression checks.</li>
-          <li>Made APIs <b>30× faster</b> and unblocked a 25-person operations team with a gRPC migration across eight APIs in two months.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="row exp">
-      <div class="when">2021 – 2022</div>
-      <div>
-        <h3 class="org"><img src="{{ '/img/logos/aioneers.png' | relative_url }}" alt="">Aioneers</h3>
-        <div class="where">Product Manager &amp; Senior Data Scientist</div>
-        <ul>
-          <li>Shipped a self-serve AI forecasting product <b>from zero to one, €200K ARR</b>. Time-to-value went from six weeks to five days.</li>
-          <li>Raised forecast accuracy <b>from 22% to 70%</b> across 1,000 product time series with LightGBM, reducing client safety stock by 20%.</li>
-          <li>Took ownership of a <b>shared internal library</b> used by three teams: an ownership model, contribution guidelines and a prioritized backlog. Reclaimed 20% of engineering capacity and cut PR approval from two weeks to under two days.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="row exp">
-      <div class="when">2019 – 2021</div>
-      <div>
-        <h3 class="org"><img src="{{ '/img/logos/ecolab.png' | relative_url }}" alt="">Ecolab</h3>
-        <div class="where">Technical Engineer, Data Science</div>
-        <ul>
-          <li>Built an end-to-end <b>data platform from SAP HANA to Azure</b> with Data Factory, Databricks and CI/CD. Processing time fell 60%, enabling 100+ daily supply-chain reports.</li>
-          <li>Built warehouse optimization and ranking models that saved <b>$110K a year</b>.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="row exp">
-      <div class="when">2014 – 2019</div>
-      <div>
-        <h3 class="org"><img src="{{ '/img/logos/accenture.svg' | relative_url }}" alt="">Accenture</h3>
-        <div class="where">Application Development Analyst, Data Science</div>
-        <ul>
-          <li><b>Standardized the data science production path</b> with a Python project scaffold, CI/CD and environment-based configuration, adopted by 80% of five data science teams.</li>
-          <li>Built predictive analytics models for retail clients: client sales up 22%, vendor-model accuracy up 25%.</li>
-        </ul>
-      </div>
-    </div>
+  <div class="sec-head">
+    <h2>Experience</h2>
+    <a class="more" href="{{ '/experience/' | relative_url }}">Details →</a>
   </div>
+  <ul class="xp">
+    <li><img src="{{ '/img/logos/infoblox.png' | relative_url }}" alt=""><b>Infoblox</b><span>Senior AI Product Manager</span><time>2026 – now</time></li>
+    <li><img src="{{ '/img/logos/ubc.png' | relative_url }}" alt=""><b>UBC Sauder</b><span>MBA</span><time>2024 – 2026</time></li>
+    <li><img src="{{ '/img/logos/sage.png' | relative_url }}" alt=""><b>Sage</b><span>Product Manager, MBA internship</span><time>2025</time></li>
+    <li><img src="{{ '/img/logos/deloitte.png' | relative_url }}" alt=""><b>Deloitte</b><span>Senior Consultant, Product &amp; AI</span><time>2022 – 2024</time></li>
+    <li><img src="{{ '/img/logos/aioneers.png' | relative_url }}" alt=""><b>Aioneers</b><span>Product Manager &amp; Senior Data Scientist</span><time>2021 – 2022</time></li>
+    <li><img src="{{ '/img/logos/ecolab.png' | relative_url }}" alt=""><b>Ecolab</b><span>Technical Engineer, Data Science</span><time>2019 – 2021</time></li>
+    <li><img src="{{ '/img/logos/accenture.svg' | relative_url }}" alt=""><b>Accenture</b><span>Application Development Analyst</span><time>2014 – 2019</time></li>
+  </ul>
 </section>
 
-<section id="skills">
-  <div class="sec-head"><h2>Technical expertise and education</h2></div>
-  <div class="cols">
-    <div><h3>Agentic AI and evaluation</h3><p>Agent workflows and harnesses, MCP, A2A, RAG, LLM evaluation, guardrails, human-in-the-loop design, prompt regression testing. Claude, OpenAI and Gemini APIs. LangGraph.</p></div>
-    <div><h3>ML and data science</h3><p>Time-series forecasting, LightGBM and XGBoost, PyTorch, NLP with DistilBERT and Longformer, MLflow, drift detection, hyperparameter tuning.</p></div>
-    <div><h3>Platforms and MLOps</h3><p>Training and inference pipelines, CI/CD for models, gRPC and REST services, FastAPI, Docker, Kubernetes, AWS SageMaker and Bedrock, Azure Databricks and Data Factory.</p></div>
-    <div><h3>Product</h3><p>Discovery, roadmapping, PRDs, pricing and AI cost modelling, A/B testing, go-to-market for AI features, NIST AI RMF.</p></div>
-    <div><h3>Education</h3><p>MBA, University of British Columbia, Sauder School of Business, 2026.<br>B.Tech, Electronics &amp; Telecommunications, NMIMS, Mumbai, 2014.</p></div>
-    <div><h3>Certifications and courses</h3><p>AWS Certified Machine Learning Specialty. Technical Product Management, PMI. Agent2Agent Protocol, DeepLearning.AI. AI Agents Evaluation, Maven. MLOps Bootcamp, Udemy.</p></div>
+<section id="more">
+  <div class="tiles">
+    <a class="tile" id="projects" href="{{ '/work/#projects' | relative_url }}"><h3>Side projects →</h3><p>An experiment runner, a competitive-intel agent and a two-agent coding harness.</p></a>
+    <a class="tile" id="radar" href="https://nipunikajain.github.io/agent-harness-experiments/"><h3>Agent Research Radar ↗</h3><p>My reading queue. Other people's papers, not my research.</p></a>
+    <a class="tile" id="engineering-intelligence" href="{{ '/engineering-intelligence/' | relative_url }}"><h3>Engineering Intelligence →</h3><p>The series my experiments belong to, from language models to agents.</p></a>
   </div>
 </section>
 
