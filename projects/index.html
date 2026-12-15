@@ -1,59 +1,9 @@
 ---
 layout: full
-title: "Personal projects"
-eyebrow: "Built on my own time"
-lead: "Tools and prototypes I designed and built myself. None has commercial users, and none is employer work."
-description: "Personal projects by Nipunika Jain: an experiment runner, the Agent Research Radar, a competitive-intelligence agent and an MCP harness."
+title: "Projects"
+description: "Projects. This page has moved to the homepage."
 permalink: /projects/
+redirect_to: /#projects
+sitemap: false
 ---
-<div class="projects">
-
-<section class="proj" id="runner">
-  <header><h2>Agent Harness Experiments <span class="stage">Ongoing research</span></h2><a href="https://github.com/nipunikajain/agent-harness-experiments">Repository ↗</a></header>
-  <dl class="facts">
-    <dt>Problem</dt><dd>Agent and LLM experiments are easy to run and hard to reproduce or compare fairly.</dd>
-    <dt>Solution</dt><dd>A runner in which an experiment is a folder with a baseline config and an intervention config that differ in one field.</dd>
-    <dt>Architecture</dt><dd>Python. A shared runner executes each seed and records the git commit, Python environment and resolved config beside timestamped results. The same experiment runs locally or on a Modal GPU by changing one field.</dd>
-    <dt>My implementation</dt><dd>All of it: the runner, the experiment conventions and every experiment in the log.</dd>
-    <dt>Current status</dt><dd>In use for my own research. Five experiments logged.</dd>
-    <dt>Demonstration</dt><dd>The three studies on the <a href="{{ '/research/' | relative_url }}">Research</a> page were run with it.</dd>
-  </dl>
-</section>
-
-<section class="proj" id="radar-project">
-  <header><h2>Agent Research Radar <span class="stage">Ongoing research</span></h2><a href="https://nipunikajain.github.io/agent-harness-experiments/">Open the Radar ↗</a></header>
-  <dl class="facts">
-    <dt>Problem</dt><dd>Deciding which new agent papers and tools are worth testing.</dd>
-    <dt>Solution</dt><dd>An automated scout proposes items into a queue. I pick from the queue and run the test myself.</dd>
-    <dt>Architecture</dt><dd>Scout subagents write proposals to a queue file. A dashboard is rebuilt from that file on every merge and once a day.</dd>
-    <dt>My implementation</dt><dd>The scout pipeline and the dashboard. The papers and tools listed on it are other people’s work.</dd>
-    <dt>Current status</dt><dd>Running. A reading queue, not a list of my research.</dd>
-    <dt>Demonstration</dt><dd>The TokenPilot reproduction came from this queue.</dd>
-  </dl>
-</section>
-
-<section class="proj" id="comp-intel">
-  <header><h2>AI Competitive Intelligence <span class="stage">Prototype</span></h2><a href="https://github.com/nipunikajain/comp-intel-agent">Repository ↗</a></header>
-  <dl class="facts">
-    <dt>Problem</dt><dd>Competitive research for consultants and strategy teams is manual and slow.</dd>
-    <dt>Solution</dt><dd>Enter a company URL. The agent analyses the company, discovers its competitors, analyses each one and writes a comparison of features, pricing and positioning.</dd>
-    <dt>Architecture</dt><dd>A Next.js front end and a FastAPI back end. LangGraph agents handle research and competitor discovery, with web search, page scraping and an LLM for extraction and synthesis. Jobs are held in memory.</dd>
-    <dt>My implementation</dt><dd>Designed and built by me.</dd>
-    <dt>Current status</dt><dd>A working prototype with a hosted demo behind an access code. No persistent storage. No adoption is claimed.</dd>
-    <dt>Demonstration</dt><dd><a href="https://comp-intel-agent.vercel.app">Hosted demo ↗</a>. Market-share and win-rate figures in its reports are model estimates, not data.</dd>
-  </dl>
-</section>
-
-<section class="proj" id="mcp-harness">
-  <header><h2>BY-API MCP Harness <span class="stage">In development</span></h2><a href="https://github.com/nipunikajain/mcp-harness">Repository ↗</a></header>
-  <dl class="facts">
-    <dt>Problem</dt><dd>Exposing an existing API to AI agents takes repetitive integration work.</dd>
-    <dt>Solution</dt><dd>Planned: give it an API specification and a task. A builder agent proposes MCP tools, a person reviews them, and it generates and tests the integration.</dd>
-    <dt>Architecture</dt><dd>What runs today is the reference integration the product is being extracted from: an MCP server over streamable HTTP that answers order-status requests by calling a simulated order API.</dd>
-    <dt>My implementation</dt><dd>The server, a diagnostic client and self-contained integration checks.</dd>
-    <dt>Current status</dt><dd>In development. Real API connectivity, authentication and validation are not built yet.</dd>
-    <dt>Demonstration</dt><dd>Tool discovery and invocation against the simulated API. Run steps are in the repository.</dd>
-  </dl>
-</section>
-
-</div>
+<div class="full-more"><a href="{{ '/#projects' | relative_url }}">Continue →</a></div>

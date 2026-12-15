@@ -5,7 +5,7 @@ layout: default
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign mins = words | divided_by: 220 | plus: 1 -%}
 {%- assign track = site.data.series | where: "id", page.track | first -%}
-<div class="wrap">
+<div class="wrap"><div class="glass panel">
   <header class="page-head">
     <span class="kind k-{{ page.kind }}">{% if page.kind == "experiment" or page.kind == "reproduction" %}Independent research · {% endif %}{{ k.label | default: page.kind }}</span>
     <h1>{{ page.title }}</h1>
@@ -37,4 +37,4 @@ layout: default
     </article>
     <aside class="toc" id="toc" aria-label="On this page" hidden><b>On this page</b></aside>
   </div>
-</div>
+</div></div>
