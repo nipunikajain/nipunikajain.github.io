@@ -1,0 +1,15 @@
+---
+layout: full
+title: "The hidden cost of MCP"
+eyebrow: "Research / Inference cost"
+lead: "A benchmark of initial context overhead across nine MCP servers and 115 tools."
+description: "A benchmark of initial context overhead across nine MCP servers and 115 tools."
+permalink: /research/mcp-study/
+---
+<div class="article-body">
+<section><h2>Question</h2><p>How much model context does exposing every tool consume before the first task begins, and what changes if discovery is deferred?</p></section>
+<section><h2>Method</h2><p>I compared eager loading, deferred Tool Search, and local Code Execution. Each setup was run five times with a prompt that triggered no tool calls; the figures below are API-reported initial input tokens. The model was Claude Haiku 5.5. The work began as a replication of a published measurement of the same nine servers, “How Much Context Do MCP Servers Actually Cost?” (Decoding AI, Towards AI, September 2026).</p></section>
+<section><h2>What happened</h2><div class="study-results"><div><span>Eager loading</span><strong>67,408</strong><small>initial input tokens</small></div><div><span>Deferred Tool Search</span><strong>701</strong><small>initial input tokens</small></div><div><span>Local Code Execution</span><strong>29,635</strong><small>initial input tokens</small></div></div></section>
+<section><h2>Decision and limitation</h2><p>Deferred discovery is worth testing when a large catalog overwhelms the initial context budget. I did not test successful tool selection, latency across a real task, or total end-to-end cost. Those are the next decision criteria.</p></section>
+<div class="full-more"><a href="{{ '/research/' | relative_url }}">Back to research ↗</a><a href="https://peiraresearch.substack.com/p/the-hidden-cost-of-mcp-67408-tokens">Read on Peira Research ↗</a><a href="https://github.com/nipunikajain/agent-harness-experiments/tree/master/experiments/2026-12-mcp-token-cost">Experiment code and notes ↗</a>
+</div></div>

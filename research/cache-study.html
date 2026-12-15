@@ -1,0 +1,15 @@
+---
+layout: full
+title: "How much of TokenPilot’s savings is just prompt caching?"
+eyebrow: "Research / Reproduction"
+lead: "A reproduction that separates provider prefix caching from the technique being evaluated."
+description: "A reproduction that separates provider prefix caching from the technique being evaluated."
+permalink: /research/cache-study/
+---
+<div class="article-body">
+<section><h2>Question</h2><p>How much of the reported token-cost improvement remains after comparing against a baseline that already uses prompt caching?</p></section>
+<section><h2>Method</h2><p>I compared three configurations on a small multi-hop task: an uncached baseline, a cached baseline, and TokenPilot. The goal was to separate merely enabling the cache from managing context differently.</p></section>
+<section><h2>What happened</h2><div class="study-results"><div><span>Versus uncached baseline</span><strong>69.4%</strong><small>lower cost</small></div><div><span>Versus cached baseline</span><strong>28.1%</strong><small>lower cost</small></div></div><p>The larger headline includes the benefit of turning on caching. With the stronger baseline, the additional benefit was smaller.</p></section>
+<section><h2>Decision and limitation</h2><p>Use a cached baseline when the provider offers caching, and check whether trimming prefixes pushes them below the provider’s cache threshold. The figures describe this workload and setup, not a universal saving.</p></section>
+<div class="full-more"><a href="{{ '/research/' | relative_url }}">Back to research ↗</a><a href="{{ '/research/tokenpilot-prompt-caching-baseline/' | relative_url }}">Original write-up ↗</a><a href="https://github.com/nipunikajain/agent-harness-experiments">Experiment repository ↗</a>
+</div></div>

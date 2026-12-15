@@ -1,0 +1,15 @@
+---
+layout: full
+title: "Making enterprise agent quality measurable"
+eyebrow: "Applied work / Infoblox IQ"
+lead: "How I used production traces to turn unreliable answers into actionable evaluation cases."
+description: "How I used production traces to turn unreliable answers into actionable evaluation cases."
+permalink: /work/iq-case-study/
+---
+<div class="article-body">
+<section><h2>The problem</h2><p>An assistant can say it found no issue even when a dashboard shows one. The useful question is whether it misunderstood the request, queried the wrong scope, or relied on incomplete data.</p></section>
+<section><h2>What I led</h2><p>I used production traces and field feedback to classify failures, defined what a correct answer needed to include with domain experts, and set expectations for repeat runs and regression checks.</p></section>
+<section><h2>Illustrative case, not a customer trace</h2><p>A network admin asks why DNS errors spiked at a site. The assistant finds none. First check the time window, site filter, and source data. Once the failure is understood, recreate the scenario with an expert-approved answer and rerun it across plausible rephrasings.</p></section>
+<section><h2>Product decision</h2><p>Prioritize fixes based on the failure that actually caused the response. Keep the scenario as a regression case so later model or tool changes can be evaluated against the same quality bar.</p></section>
+<div class="full-more"><a href="{{ '/work/' | relative_url }}">Back to work ↗</a><a href="{{ '/work/agent-quality/' | relative_url }}">Original case study ↗</a>
+</div></div>
