@@ -1,14 +1,49 @@
 ---
 layout: full
 title: "Building and evaluating enterprise generative AI"
-eyebrow: "Applied work / Generative AI development"
-lead: "Two examples of the technical work behind my product decisions."
-description: "Two examples of the technical work behind my product decisions."
+eyebrow: "Professional case study · Deloitte · Shipped"
+lead: "Two client engagements from 2022 to 2024: an enterprise RAG system, and prompt evaluation for a regulated workflow. Client names are withheld."
+description: "A professional case study from Deloitte: delivering enterprise RAG in four weeks and cutting unclassified complaints from 11% to 5% with prompt regression checks."
 permalink: /work/genai-development/
 ---
 <div class="article-body">
-<section><h2>Building a RAG system</h2><p>I compared three approaches for an enterprise retrieval-augmented generation system against compliance, cost and delivery constraints, selected an approach, and led a three-engineer team from concept to scaled deployment in four weeks.</p></section>
-<section><h2>Testing prompt behavior</h2><p>On a separate regulated workflow, I defined hallucination and consistency thresholds and implemented regression checks against a labeled set. The share of unclassified complaints fell from 11% to 5%.</p></section>
-<section><h2>How it informs my product work</h2><p>The evaluation needs to match the decision. For retrieval and prompting changes, I want to know whether outputs stay grounded and consistent. For a model change, I also look at cost and latency before recommending release.</p></section>
-<div class="full-more"><a href="{{ '/work/' | relative_url }}">Back to work ↗</a><a href="{{ '/experience/#deloitte' | relative_url }}">See my experience ↗</a><a href="{{ '/research/' | relative_url }}">Explore independent research ↗</a>
-</div></div>
+
+<section id="context"><h2>Context</h2>
+<p>I was a Senior Consultant in Product &amp; AI at Deloitte, embedded with enterprise client teams in banking and pharma. These were two separate engagements.</p>
+</section>
+
+<section id="problem"><h2>Problem</h2>
+<p><b>RAG.</b> Clients needed a retrieval-augmented generation system that met compliance, cost and delivery-time constraints.</p>
+<p><b>Regulated workflow.</b> A complaint-handling pipeline was leaving 11% of complaints unclassified.</p>
+</section>
+
+<section id="ownership"><h2>My ownership</h2>
+<p><b>RAG.</b> I turned the constraints into requirements, evaluated the build options, selected the target architecture and led a three-engineer team through delivery.</p>
+<p><b>Regulated workflow.</b> I defined the quality thresholds with engineering and compliance and built the prompt regression checks myself.</p>
+</section>
+
+<section id="decisions"><h2>Key decisions</h2>
+<ul>
+  <li>Compare three build approaches against compliance, cost and timeline before committing to an architecture.</li>
+  <li>Define hallucination and consistency thresholds with engineering and compliance, so a prompt change has a bar to clear.</li>
+  <li>Prioritise three use cases by regulatory risk.</li>
+</ul>
+</section>
+
+<section id="execution"><h2>Execution</h2>
+<p>The RAG system went from concept to scaled deployment in four weeks. On the regulated workflow, prompt regression checks ran against a labelled evaluation set.</p>
+</section>
+
+<section id="outcomes"><h2>Delivered outcomes</h2>
+<div class="study-results">
+  <div><span>Enterprise RAG · Deloitte clients</span><strong>4 weeks</strong><small>concept to scaled deployment</small></div>
+  <div><span>Regulated complaint pipeline · Deloitte client</span><strong>11% → 5%</strong><small>complaints left unclassified</small></div>
+</div>
+</section>
+
+<section id="learnings"><h2>Learnings</h2>
+<p>The evaluation needs to match the decision. For retrieval and prompting changes, I want to know whether outputs stay grounded and consistent. For a model change, I also look at cost and latency before recommending release.</p>
+</section>
+
+<div class="full-more"><a href="{{ '/#experience' | relative_url }}">Back to experience →</a><a href="{{ '/work/iq-case-study/' | relative_url }}">Other case study: agent quality at Infoblox →</a></div>
+</div>

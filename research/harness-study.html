@@ -1,15 +1,65 @@
 ---
 layout: full
 title: "When does a structured agent harness pay off?"
-eyebrow: "Research / Agent systems"
-lead: "I compared a structured, multi-session harness with a simpler loop to see when clearing context was worth the overhead."
-description: "I compared a structured, multi-session harness with a simpler loop to see when clearing context was worth the overhead."
+eyebrow: "Independent research · Completed experiment · Agent systems"
+lead: "Three equal-budget comparisons of a one-feature-per-session harness against a plain single-session loop. My own experiment, not employer work."
+description: "Independent research: a structured agent harness against a single-session loop under equal token budgets, with question, hypothesis, method, results and limits."
 permalink: /research/harness-study/
 ---
 <div class="article-body">
-<section><h2>Question</h2><p>Can a harness protect long-running work from regressions without spending too much of its token budget restarting sessions and rebuilding context?</p></section>
-<section><h2>Method</h2><p>I built a reproducible runner and compared the two designs on coding tasks. The stress configuration used a fixed token budget and scored each run on how many of 20 functions it completed correctly.</p></section>
-<section><h2>What happened</h2><div class="study-results"><div><span>Single-session loop</span><strong>20 / 20</strong><small>functions passed</small></div><div><span>Structured harness</span><strong>7.7 / 20</strong><small>on average</small></div></div><p>In that configuration, the structured workflow exhausted its budget sooner. The extra structure did not earn back its cost.</p></section>
-<section><h2>Decision and limitation</h2><p>For work that fits in one session, I would start with the simpler loop. The result does not settle cases that genuinely require resumability or long-lived state. I would test those explicitly before choosing a default for them.</p></section>
-<div class="full-more"><a href="{{ '/research/' | relative_url }}">Back to research ↗</a><a href="https://github.com/nipunikajain/agent-harness-experiments">Experiment repository ↗</a><a href="{{ '/research/structured-agent-harness/' | relative_url }}">Original write-up ↗</a>
-</div></div>
+
+<section id="question"><h2>Research question</h2>
+<p>With model, tools, task and token budget held fixed, does a one-feature-per-session harness complete more graded features than a single-session loop?</p>
+</section>
+
+<section id="hypothesis"><h2>Hypothesis</h2>
+<p>The structured harness completes more features, because a clean state per session keeps each turn’s context small. The article that describes this pattern gives no numbers, so this testable version is my own.</p>
+</section>
+
+<section id="method"><h2>Methodology</h2>
+<p><b>Baseline:</b> a single-session loop that gets the whole feature list at once. <b>Intervention:</b> one feature per session, with context reset to a compact documented state. One config field changes between the arms. Model, tools and the per-run token cap are the same in both. Grading is deterministic, per feature. I wrote the runner, both harness strategies, the tasks and the graders.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Experiment setup">
+<table>
+  <thead><tr><th>Experiment</th><th>Task</th><th>Model</th><th class="r">Runs per arm</th><th class="r">Token cap</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>10 small Python functions</td><td>Claude Sonnet 4.6</td><td class="r">3</td><td class="r">120,000</td></tr>
+    <tr><td>2</td><td>20 small Python functions</td><td>Claude Haiku 4.5</td><td class="r">3</td><td class="r">80,000</td></tr>
+    <tr><td>3a</td><td>SQL engine, 30 interacting features</td><td>Claude Haiku 4.5</td><td class="r">4</td><td class="r">500,000</td></tr>
+    <tr><td>3b</td><td>SQL engine, 30 interacting features</td><td>Claude Sonnet 4.6</td><td class="r">2</td><td class="r">500,000</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section id="results"><h2>Results</h2>
+{% include paired-bars.html chart=site.data.charts.harness_quality %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Results">
+<table>
+  <thead><tr><th>Experiment</th><th>Baseline: single-session</th><th>Structured harness</th><th class="r">Tokens, structured ÷ baseline</th></tr></thead>
+  <tbody>
+    <tr><td>1 · 10 functions</td><td>10 of 10</td><td>10 of 10</td><td class="r">9.3×</td></tr>
+    <tr><td>2 · 20 functions, tight cap</td><td>20 of 20</td><td>7.7 of 20</td><td class="r">6.9×</td></tr>
+    <tr><td>3a · SQL engine, Haiku</td><td>19.3 of 30</td><td>12.3 of 30</td><td class="r">0.96×, both hit the cap</td></tr>
+    <tr><td>3b · SQL engine, Sonnet</td><td>30 of 30</td><td>29.5 of 30</td><td class="r">1.9×</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The hypothesis was not supported. The structured harness never passed more features on average. In experiment 2 it ran out of budget after about eight features. Its one advantage was consistency: on the weaker model the baseline collapsed to 0 of 30 on one of four runs and the structured arm never did.</p>
+</section>
+
+<section id="limitations"><h2>Limitations</h2>
+<ul>
+  <li>The pattern targets 200 or more features over hours. Thirty features did not reach that regime.</li>
+  <li>Equal budgets throttled the structured arm. It hit the cap in all six SQL-engine runs.</li>
+  <li>Two to four runs per arm. The baseline’s collapse rate rests on a single run.</li>
+  <li>My implementation of the pattern, not the original authors’ code.</li>
+</ul>
+</section>
+
+<section id="implications"><h2>Implications</h2>
+<p><b>Product.</b> For work that fits in one session, start with the simpler loop. Session structure is a cost to justify, not a default.</p>
+<p><b>Engineering.</b> The result does not settle cases that need resumability or long-lived state. Those need their own test, with a task where later features can break earlier ones.</p>
+</section>
+
+<div class="full-more"><a href="{{ '/research/structured-agent-harness/' | relative_url }}">Full write-up with per-run data →</a><a href="https://github.com/nipunikajain/agent-harness-experiments/tree/master/experiments">Code and configs ↗</a><a href="{{ '/#research' | relative_url }}">All research →</a></div>
+</div>

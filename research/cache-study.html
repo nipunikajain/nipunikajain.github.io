@@ -1,15 +1,48 @@
 ---
 layout: full
-title: "How much of TokenPilot’s savings is just prompt caching?"
-eyebrow: "Research / Reproduction"
-lead: "A reproduction that separates provider prefix caching from the technique being evaluated."
-description: "A reproduction that separates provider prefix caching from the technique being evaluated."
+title: "How much of TokenPilot’s cost saving is just prompt caching?"
+eyebrow: "Independent research · Completed experiment · Reproduction"
+lead: "A three-arm reproduction that separates a context-management technique from the prompt caching any agent can switch on. My own experiment, not employer work."
+description: "Independent research: a TokenPilot cost reproduction with an added prompt-caching baseline, with question, hypothesis, method, results and limits."
 permalink: /research/cache-study/
 ---
 <div class="article-body">
-<section><h2>Question</h2><p>How much of the reported token-cost improvement remains after comparing against a baseline that already uses prompt caching?</p></section>
-<section><h2>Method</h2><p>I compared three configurations on a small multi-hop task: an uncached baseline, a cached baseline, and TokenPilot. The goal was to separate merely enabling the cache from managing context differently.</p></section>
-<section><h2>What happened</h2><div class="study-results"><div><span>Versus uncached baseline</span><strong>69.4%</strong><small>lower cost</small></div><div><span>Versus cached baseline</span><strong>28.1%</strong><small>lower cost</small></div></div><p>The larger headline includes the benefit of turning on caching. With the stronger baseline, the additional benefit was smaller.</p></section>
-<section><h2>Decision and limitation</h2><p>Use a cached baseline when the provider offers caching, and check whether trimming prefixes pushes them below the provider’s cache threshold. The figures describe this workload and setup, not a universal saving.</p></section>
-<div class="full-more"><a href="{{ '/research/' | relative_url }}">Back to research ↗</a><a href="{{ '/research/tokenpilot-prompt-caching-baseline/' | relative_url }}">Original write-up ↗</a><a href="https://github.com/nipunikajain/agent-harness-experiments">Experiment repository ↗</a>
-</div></div>
+
+<section id="question"><h2>Research question</h2>
+<p>When an agent already uses standard prompt caching, how much more cost does TokenPilot’s context management remove?</p>
+</section>
+
+<section id="hypothesis"><h2>Hypothesis</h2>
+<p>A large part of the saving the paper reports comes from prompt caching becoming effective. An agent that already caches should see a much smaller reduction from adding TokenPilot.</p>
+</section>
+
+<section id="method"><h2>Methodology</h2>
+<p><b>Baseline:</b> an agent with standard prompt caching, which the paper’s comparison leaves out. <b>Reference:</b> an agent with no caching, the paper’s own comparison point. <b>Intervention:</b> caching plus TokenPilot. The baseline and the intervention differ in one config field.</p>
+<p>Claude Haiku 4.5, a four-hop document retrieval task, five questions per run, three runs per arm. Cost is billed dollars from the API’s usage fields. I implemented the paper’s three mechanisms myself from its description.</p>
+</section>
+
+<section id="results"><h2>Results</h2>
+{% include bars.html chart=site.data.charts.tokenpilot_cost %}
+<div class="study-results">
+  <div><span>Against no caching</span><strong>69.4%</strong><small>lower cost per run</small></div>
+  <div><span>Against the caching baseline</span><strong>28.1%</strong><small>lower cost per run</small></div>
+</div>
+<p>The hypothesis held on this setup. The combined saving landed inside the paper’s reported range of 56% to 87%. About 83% of the dollar saving came from switching caching on. Accuracy was 5 of 5 in every arm on every run.</p>
+</section>
+
+<section id="limitations"><h2>Limitations</h2>
+<ul>
+  <li>One synthetic task, one model, three runs per arm. No significance test.</li>
+  <li>My implementation, not the authors’ code or benchmarks. It does not validate their specific numbers.</li>
+  <li>The effect can reverse. With a system prompt below the provider’s minimum cacheable length, TokenPilot cost more per task than the baseline.</li>
+  <li>One switch turns on all three mechanisms. There is no per-mechanism ablation.</li>
+</ul>
+</section>
+
+<section id="implications"><h2>Implications</h2>
+<p><b>Product.</b> The baseline decides the headline. A team that has not enabled caching should do that first. A team that has should plan on the smaller number.</p>
+<p><b>Engineering.</b> Check that trimming a prompt does not push it under the provider’s cache threshold, and watch recovery-call volume when reducing tool outputs. Aggressive reduction roughly tripled cost per run in a stress sweep.</p>
+</section>
+
+<div class="full-more"><a href="{{ '/research/tokenpilot-prompt-caching-baseline/' | relative_url }}">Full write-up with per-arm data →</a><a href="https://github.com/nipunikajain/agent-harness-experiments/tree/master/experiments/2026-07-tokenpilot">Code and configs ↗</a><a href="{{ '/#research' | relative_url }}">All research →</a></div>
+</div>
