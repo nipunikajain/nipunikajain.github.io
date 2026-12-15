@@ -61,3 +61,13 @@ harness_quality:
       rows:
         - { value: 64.2, display: "19.3 / 30" }
         - { value: 40.8, display: "12.3 / 30" }
+
+mcp_tokens:
+  title: Initial input tokens, 115 tools on nine MCP servers
+  sub: "Claude Haiku 5.5 · API-reported · 5 runs per setup, identical counts"
+  source: experiments/2026-12-mcp-token-cost/notes.md
+  max: 70000
+  rows:
+    - { label: "All definitions up front", value: 67408, display: "67,408" }
+    - { label: "Local Code Execution", value: 29635, display: "29,635" }
+    - { label: "Deferred Tool Search", value: 701, display: "701" }

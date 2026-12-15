@@ -1,32 +1,102 @@
 ---
 layout: default
 description: >-
-  Nipunika Jain. Senior AI Product Manager at Infoblox. I ship AI agent products
-  and run independent experiments on agent harnesses, context management and
-  inference cost.
+  Portfolio across generative AI development, LLM evaluation, and agent systems.
 ---
 <div class="glow" aria-hidden="true"></div>
 <div class="wrap home">
 
 <section class="hero" id="about">
   <div>
-    <p class="eyebrow">AI Product Manager · Applied AI Research &amp; Engineering</p>
+    <p class="eyebrow">AI Product Manager · Applied AI Research</p>
     <h1>Nipunika Jain</h1>
-    <p class="lead">I ship AI agent products at Infoblox, and I run my own experiments to test the claims behind them.</p>
+    <p class="lead">I’m an AI product manager with a background in generative AI development. I’ve built enterprise RAG systems, designed prompt evaluations, and led model selection for a production assistant. My independent research examines how LLMs, retrieval, and agent design affect answer quality, reliability, and inference cost.</p>
     <div class="cta">
-      <a class="btn primary" href="{{ '/research/' | relative_url }}">Research</a>
-      <a class="btn" href="{{ '/work/' | relative_url }}">Work</a>
+      <a class="btn primary" href="#featured-study">Read the harness study</a>
+      <a class="btn" href="#case-study">Applied product work</a>
       <a class="btn" href="https://github.com/nipunikajain/NipunikaJain/raw/main/Nipunika_Jain_CV.pdf">Résumé</a>
       <a class="plain" href="https://github.com/nipunikajain">GitHub</a>
       <a class="plain" href="https://www.linkedin.com/in/nipunikajain">LinkedIn</a>
     </div>
+    <p class="writing-links"><strong>Writing</strong><a href="https://medium.com/nimbusniche">Medium</a><span aria-hidden="true">·</span><a href="https://peiraresearch.substack.com/">Substack</a></p>
   </div>
   <img src="{{ '/img/portrait.jpg' | relative_url }}" alt="Portrait of Nipunika Jain" width="260" height="260">
 </section>
 
-<section id="work">
+<section class="research-range" aria-label="Areas of work">
+  <div><h2><a href="{{ '/work/genai-development/' | relative_url }}">Generative AI development</a></h2><p>Built enterprise RAG systems and designed checks for prompt regressions.</p></div>
+  <div><h2>LLM evaluation</h2><p>Compared models on answer quality, hallucinations, latency, and inference cost.</p></div>
+  <div><h2>Agent systems</h2><p>Ran reproducible experiments on harnesses, tool discovery, and context overhead.</p></div>
+</section>
+<section id="featured-study" aria-labelledby="study-title">
+<div class="flagship study">
+  <p class="eyebrow">01 / Selected research · Controlled comparison</p>
+  <h2 id="study-title">When does a structured agent harness pay off?</h2>
+  <p class="flagship-lead">A structured harness can give an agent a cleaner working context. But restarting sessions and reloading instructions also uses tokens. I wanted to know when that overhead was worth it.</p>
+  <div class="study-results" aria-label="One fixed-budget stress test, functions passed out of 20">
+    <div><span>Single-session loop</span><strong>20 / 20</strong><small>functions passed</small></div>
+    <div><span>Structured harness</span><strong>7.7 / 20</strong><small>functions passed on average</small></div>
+  </div>
+  <ol class="case-steps">
+    <li><span aria-hidden="true">01</span><h3>Design the comparison</h3><p>Compare the structured harness against a simpler single-session baseline under the same token budget.</p></li>
+    <li><span aria-hidden="true">02</span><h3>Measure the trade-off</h3><p>Track both task success and token use. In this stress test, the structured harness spent more of its budget on session overhead.</p></li>
+    <li><span aria-hidden="true">03</span><h3>Decide what to test next</h3><p>Keep the single loop as the default for this workload. Test tasks that genuinely need persistent state before drawing a broader conclusion.</p></li>
+  </ol>
+  <p class="study-limit"><strong>Limit:</strong> These numbers are from one fixed-budget configuration. They aren’t a general ranking of the two architectures.</p>
+  <a class="btn" href="{{ '/research/harness-study/' | relative_url }}">Read the method and results ↗</a>
+  <a class="study-code" href="https://github.com/nipunikajain/agent-harness-experiments">Browse the experiment code ↗</a>
+</div>
+</section>
+<section id="research">
   <div class="sec-head">
-    <h2>Shipped</h2>
+    <h2>More experiments</h2>
+    <a class="more" href="{{ '/research/' | relative_url }}">All research →</a>
+  </div>
+  <div class="rcards">
+<article class="rcard">
+  <span class="kind k-experiment">Benchmark · Peira Research</span>
+  <h3><a href="{{ '/research/mcp-study/' | relative_url }}">The hidden cost of MCP: 67,408 tokens before a tool call</a></h3>
+  {% include bars.html chart=site.data.charts.mcp_tokens compact=true %}
+  <p class="take">Across 115 tools on nine MCP servers, deferred tool discovery used <b>701 initial input tokens</b> versus <b>67,408</b> with all tool definitions loaded up front. The test did not call any tools or measure end-to-end task cost.</p>
+  <a class="feature-link" href="{{ '/research/mcp-study/' | relative_url }}">Read the benchmark ↗</a>
+</article>
+    <article class="rcard">
+      <span class="kind k-reproduction">Reproduction</span>
+      <h3><a href="{{ '/research/cache-study/' | relative_url }}">How much of TokenPilot's cost saving is just prompt caching?</a></h3>
+      {% include bars.html chart=site.data.charts.tokenpilot_cost compact=true %}
+
+      <p class="take"><b>69.4%</b> cheaper in total. Only <b>28.1%</b> once the baseline already caches.</p>
+    </article>
+    
+  </div>
+</section><section id="case-study" aria-labelledby="flagship-title">
+  <div class="flagship">
+    <div class="flagship-top">
+      <div>
+        <p class="eyebrow">02 / Applied product work · Infoblox IQ</p>
+        <h2 id="flagship-title">Making an enterprise AI agent’s quality measurable</h2>
+        <p class="flagship-lead">A wrong answer is a symptom. Before changing a prompt or switching models, I wanted the team to know what failed and how we’d tell if a fix worked.</p>
+      </div>
+      <aside class="flagship-role">
+        <p class="label">My contribution</p>
+        <p>Led the product work to turn production traces into evaluation cases and use failure patterns to prioritize engineering fixes.</p>
+      </aside>
+    </div>
+    <div class="trace">
+      <p class="label">Illustrative example · Not a customer trace</p>
+      <p><strong>Admin asks:</strong> “Why did DNS errors spike at this site?”</p>
+      <p><strong>Assistant replies:</strong> “No errors found.” The dashboard shows a spike.</p>
+    </div>
+    <ol class="case-steps">
+      <li><span aria-hidden="true">01</span><h3>Trace the failure</h3><p>Check what the agent asked for, which tool it used, and what data came back. A blank result doesn’t tell you whether the model was wrong.</p></li>
+      <li><span aria-hidden="true">02</span><h3>Turn it into a test</h3><p>Ask a domain expert what a correct answer needs to show. Test realistic variations of the question and repeat the run to check consistency.</p></li>
+      <li><span aria-hidden="true">03</span><h3>Use it for release decisions</h3><p>Send the issue to the team that can fix it. Keep the case as a regression test so the next model or tool change can’t quietly bring it back.</p></li>
+    </ol>
+    <a class="btn" href="{{ '/work/iq-case-study/' | relative_url }}">Read the full IQ case study ↗</a>
+  </div>
+</section><section id="work">
+  <div class="sec-head">
+    <h2>Selected results</h2>
     <a class="more" href="{{ '/work/' | relative_url }}">All work →</a>
   </div>
   <div class="metrics" id="results">
@@ -36,39 +106,6 @@ description: >-
     <div class="metric"><div class="n">30×</div><div class="l">Faster APIs after a gRPC migration</div><div class="c">Deloitte</div></div>
   </div>
 </section>
-
-<section id="research">
-  <div class="sec-head">
-    <h2>Research</h2>
-    <a class="more" href="{{ '/research/' | relative_url }}">All research →</a>
-  </div>
-  <div class="rcards">
-    <article class="rcard">
-      <span class="kind k-reproduction">Reproduction</span>
-      <h3><a href="{{ '/research/tokenpilot-prompt-caching-baseline/' | relative_url }}">How much of TokenPilot's cost saving is just prompt caching?</a></h3>
-      {% include bars.html chart=site.data.charts.tokenpilot_cost compact=true %}
-      <p class="take"><b>69.4%</b> cheaper in total. Only <b>28.1%</b> once the baseline already caches.</p>
-    </article>
-    <article class="rcard">
-      <span class="kind k-experiment">Experiment</span>
-      <h3><a href="{{ '/research/structured-agent-harness/' | relative_url }}">Does a structured agent harness beat a single-session loop?</a></h3>
-      {% include paired-bars.html chart=site.data.charts.harness_quality compact=true %}
-      <p class="take"><b>No</b>, on three tasks. It passed <b>7.7 of 20</b> under a tight budget. The loop passed all 20.</p>
-    </article>
-  </div>
-</section>
-
-<section id="case-study">
-  <a class="banner" id="quality" href="{{ '/work/agent-quality/' | relative_url }}">
-    <div>
-      <span class="eyebrow">Case study · Infoblox</span>
-      <h3>Making an enterprise AI agent's quality measurable</h3>
-      <span class="go">Read the case study →</span>
-    </div>
-    <div class="loop">{% include eval-loop.svg %}</div>
-  </a>
-</section>
-
 <section id="experience">
   <div class="sec-head">
     <h2>Experience</h2>
@@ -87,7 +124,7 @@ description: >-
 
 <section id="more">
   <div class="tiles">
-    <a class="tile" id="projects" href="{{ '/work/#projects' | relative_url }}"><h3>Side projects →</h3><p>An experiment runner, a competitive-intel agent and a two-agent coding harness.</p></a>
+    <a class="tile" id="projects" href="{{ '/work/#projects' | relative_url }}"><h3>Side projects →</h3><p>An experiment runner, a competitive-intel agent and an MCP tooling prototype.</p></a>
     <a class="tile" id="radar" href="https://nipunikajain.github.io/agent-harness-experiments/"><h3>Agent Research Radar ↗</h3><p>My reading queue. Other people's papers, not my research.</p></a>
     <a class="tile" id="engineering-intelligence" href="{{ '/engineering-intelligence/' | relative_url }}"><h3>Engineering Intelligence →</h3><p>The series my experiments belong to, from language models to agents.</p></a>
   </div>

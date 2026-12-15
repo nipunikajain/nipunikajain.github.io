@@ -1,0 +1,15 @@
+---
+layout: full
+title: "When does a structured agent harness pay off?"
+eyebrow: "Research / Agent systems"
+lead: "I compared a structured, multi-session harness with a simpler loop to see when clearing context was worth the overhead."
+description: "I compared a structured, multi-session harness with a simpler loop to see when clearing context was worth the overhead."
+permalink: /research/harness-study/
+---
+<div class="article-body">
+<section><h2>Question</h2><p>Can a harness protect long-running work from regressions without spending too much of its token budget restarting sessions and rebuilding context?</p></section>
+<section><h2>Method</h2><p>I built a reproducible runner and compared the two designs on coding tasks. The stress configuration used a fixed token budget and scored each run on how many of 20 functions it completed correctly.</p></section>
+<section><h2>What happened</h2><div class="study-results"><div><span>Single-session loop</span><strong>20 / 20</strong><small>functions passed</small></div><div><span>Structured harness</span><strong>7.7 / 20</strong><small>on average</small></div></div><p>In that configuration, the structured workflow exhausted its budget sooner. The extra structure did not earn back its cost.</p></section>
+<section><h2>Decision and limitation</h2><p>For work that fits in one session, I would start with the simpler loop. The result does not settle cases that genuinely require resumability or long-lived state. I would test those explicitly before choosing a default for them.</p></section>
+<div class="full-more"><a href="{{ '/research/' | relative_url }}">Back to research ↗</a><a href="https://github.com/nipunikajain/agent-harness-experiments">Experiment repository ↗</a><a href="{{ '/research/structured-agent-harness/' | relative_url }}">Original write-up ↗</a>
+</div></div>
