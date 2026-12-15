@@ -1,18 +1,17 @@
 ---
 layout: page
 title: Engineering Intelligence
-eyebrow: Publication series
+eyebrow: Technical writing
 subtitle: >-
-  From language models to agentic systems. An ongoing independent investigation
-  into how AI models are built, trained, optimized and used to construct
-  intelligent systems.
+  From language models to agentic systems. Technical explorations, engineering
+  notes and product-oriented analysis of how AI systems are built.
 description: >-
-  Engineering Intelligence: an independent series by Nipunika Jain on language
+  Engineering Intelligence: technical writing by Nipunika Jain on language
   model architecture, training, inference, agents and evaluation.
 permalink: /engineering-intelligence/
 ---
 <section>
-  <p class="sec-intro" style="margin-top:0">The series combines first-principles learning, hands-on implementation, controlled experiments and technical writing. It is organised into five tracks. The topic lists show where I am heading. They are a roadmap, and only the linked articles are finished work.</p>
+  <p class="sec-intro" style="margin-top:0">Two kinds of piece appear here, and each is labelled. A <b>research write-up</b> reports one of my own experiments, and the experiment itself is listed under <a href="{{ '/research/' | relative_url }}">Research</a>. An <b>explainer</b> is educational and makes no original claim. The series has five tracks. The topic lists are a roadmap, and only the linked articles are finished work.</p>
   {% include tracks.html %}
 </section>
 
@@ -23,4 +22,12 @@ permalink: /engineering-intelligence/
     {% for post in site.posts %}{% if post.track %}{% assign n = n | plus: 1 %}{% include article-item.html post=post %}{% endif %}{% endfor %}
     {% if n == 0 %}<p class="sec-intro">Nothing published yet.</p>{% endif %}
   </div>
+</section>
+
+<section id="elsewhere">
+  <div class="sec-head"><h2>Related writing elsewhere</h2></div>
+  <ul class="legend-list" style="margin-top:0">
+    <li><a href="https://peiraresearch.substack.com/p/the-hidden-cost-of-mcp-67408-tokens">MCP and the Cost of Making Tools Available</a><br>Substack, December 2026. The article version of the MCP experiment.</li>
+    <li><a href="https://medium.com/nimbusniche/an-ai-agent-harness-is-insurance-not-an-upgrade-45b12e11f4d8">An AI Agent Harness Is Insurance, Not an Upgrade</a><br>Medium, June 2026.</li>
+  </ul>
 </section>

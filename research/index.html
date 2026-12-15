@@ -1,13 +1,39 @@
 ---
 layout: full
-title: "Research"
+title: "Research & experiments"
 eyebrow: "Independent research"
-lead: "I compare approaches against an explicit baseline and report the result, the limits, and what I would test next."
-description: "Experiments on agent architecture, evaluation and inference cost."
+lead: "Experiments I designed, ran and paid for myself. None of this is employer work, and none of these numbers are production results."
+description: "Independent AI experiments by Nipunika Jain on agent harnesses, MCP context overhead and prompt-caching baselines, each with a stated baseline and limits."
 permalink: /research/
 ---
 <div class="full-grid">
-<article class="full-card"><p class="eyebrow">Agent systems · Controlled comparison</p><h2>When does a structured agent harness pay off?</h2><p>A reproducible comparison of task success and token use under a fixed budget. The simple loop won in one stress test.</p><a href="{{ '/research/harness-study/' | relative_url }}">Read more ↗</a></article>
-<article class="full-card"><p class="eyebrow">Inference cost · Benchmark</p><h2>The hidden cost of MCP</h2><p>A comparison of up-front context overhead across three ways of exposing 115 tools.</p><a href="{{ '/research/mcp-study/' | relative_url }}">Read more ↗</a></article>
-<article class="full-card"><p class="eyebrow">LLM systems · Reproduction</p><h2>How much of TokenPilot’s savings is just prompt caching?</h2><p>Separating the effect of the technique from enabling the provider’s cache in the first place.</p><a href="{{ '/research/cache-study/' | relative_url }}">Read more ↗</a></article>
-<article class="full-card"><p class="eyebrow">Applied LLM evaluation</p><h2>Making enterprise agent quality measurable</h2><p>How trace analysis, expert-reviewed test cases, and release decisions fit together in production.</p><a href="{{ '/work/iq-case-study/' | relative_url }}">Read more ↗</a></article></div>
+<article class="full-card"><p class="eyebrow">Agent systems · Completed experiment</p><h2>When does a structured agent harness pay off?</h2><p>Against a single-session baseline under the same token budget, the structured harness never passed more features. In the tight-budget test it passed 7.7 of 20 where the baseline passed 20.</p><a href="{{ '/research/harness-study/' | relative_url }}">Question, method and results →</a></article>
+<article class="full-card"><p class="eyebrow">Inference cost · Completed experiment</p><h2>The hidden cost of MCP</h2><p>115 tool definitions cost 67,408 input tokens before the first message. Deferred discovery cut that to 701 on a prompt that calls no tools.</p><a href="{{ '/research/mcp-study/' | relative_url }}">Question, method and results →</a></article>
+<article class="full-card"><p class="eyebrow">LLM systems · Completed experiment</p><h2>How much of TokenPilot’s saving is just prompt caching?</h2><p>69.4% cheaper than an uncached agent, and 28.1% cheaper than a baseline that already caches. A reproduction of a published claim with one added arm.</p><a href="{{ '/research/cache-study/' | relative_url }}">Question, method and results →</a></article>
+</div>
+
+<section id="how">
+  <div class="sec-head"><h2>How these are run</h2></div>
+  <div class="cols">
+    <div><h3>One variable</h3><p>A baseline config and an intervention config differ in one field. Model, task, tools and budget are held fixed.</p></div>
+    <div><h3>Recorded runs</h3><p>My runner records the git commit, environment and resolved config beside every result.</p></div>
+    <div><h3>Small and stated</h3><p>Two to five runs per arm. Every write-up says what the result does not show.</p></div>
+    <div><h3>Self-funded</h3><p>Total API spend across the five experiments below is about $14.86.</p></div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="sec-head"><h2>Experiment log</h2><a class="more" href="https://github.com/nipunikajain/agent-harness-experiments">Repository ↗</a></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Experiment log">
+  <table>
+    <thead><tr><th>Run</th><th>What was tested</th><th>Setup</th><th>Outcome</th><th class="r">Spend</th></tr></thead>
+    <tbody>
+      <tr><td>Dec 2026</td><td>MCP tool definitions: eager loading against Tool Search and Code Execution</td><td>Haiku 5.5 · 3 arms · 5 runs</td><td>67,408 tokens up front. 701 with Tool Search, 29,635 with Code Execution.</td><td class="r">$0.06</td></tr>
+      <tr><td>Jul 2026</td><td>TokenPilot against a prompt-caching baseline</td><td>Haiku 4.5 · 3 arms · 3 runs</td><td>−69.4% against no caching. −28.1% against the caching baseline.</td><td class="r">$1.64</td></tr>
+      <tr><td>Jun 2026</td><td>Structured harness on a 30-feature SQL engine</td><td>Haiku 4.5, 4 runs · Sonnet 4.6, 2 runs</td><td>No benefit observed. No regressions in any of the 12 runs.</td><td class="r">$11.46</td></tr>
+      <tr><td>Jun 2026</td><td>Structured harness, 20 functions under an 80,000-token cap</td><td>Haiku 4.5 · 3 runs</td><td>Negative. 7.7 of 20 against 20 of 20.</td><td class="r">$0.55</td></tr>
+      <tr><td>Jun 2026</td><td>Structured harness, 10 small functions</td><td>Sonnet 4.6 · 3 runs</td><td>No quality difference. The harness used 9.3× the tokens.</td><td class="r">$1.15</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>

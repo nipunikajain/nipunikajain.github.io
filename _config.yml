@@ -1,9 +1,9 @@
 # Site settings. GitHub Pages builds this with Jekyll on every push to main.
 title: Nipunika Jain
-tagline: AI Product Manager · Applied AI Research
+tagline: "AI Product Manager & Technical Builder"
 description: >-
-  AI product manager with a background in generative AI development.
-  Portfolio across generative AI development, LLM evaluation, and agent systems.
+  Senior AI Product Manager at Infoblox. Building reliable AI agents,
+  evaluation systems and AI platforms.
 url: "https://nipunikajain.github.io"
 baseurl: ""
 lang: en

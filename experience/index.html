@@ -1,16 +1,76 @@
 ---
 layout: full
-title: "Experience"
-eyebrow: "Career and education"
-lead: "From building generative AI systems to owning model, evaluation, and product decisions."
-description: "Experience across generative AI development, LLM evaluation, and AI product management."
+title: "Professional experience"
+eyebrow: "Employment · 2014 to now"
+lead: "Work done as an employee. Each entry names the employer, what I owned and what was measured. Independent research and personal projects are kept on their own pages."
+description: "Professional experience of Nipunika Jain: AI product management at Infoblox, Sage, Deloitte and Aioneers, and data science at Ecolab and Accenture."
 permalink: /experience/
 ---
-<div class="timeline-full">
-<section id="infoblox"><p class="eyebrow">2026–present</p><h2>Infoblox · Senior AI Product Manager</h2><p>AI product ownership and evaluation for network and security operations.</p></section>
-<section id="sage"><p class="eyebrow">2025</p><h2>Sage · Product Manager, MBA internship</h2><p>Led customer discovery and built a prototype for AI-assisted time entry.</p></section>
-<section id="deloitte"><p class="eyebrow">2022–2024</p><h2>Deloitte · Senior Consultant, Product &amp; AI</h2><p>Led enterprise RAG delivery, evaluated approaches against delivery constraints, and defined quality thresholds for a regulated workflow.</p></section>
-<section id="aioneers"><p class="eyebrow">2021–2022</p><h2>Aioneers · Product Manager &amp; Senior Data Scientist</h2><p>Shipped a self-serve forecasting product that generated €200K ARR. Built forecasting models and used onboarding data to shorten time to value.</p></section>
-<section id="ecolab"><p class="eyebrow">2019–2021</p><h2>Ecolab · Technical Engineer, Data Science</h2><p>Owned a supply-chain analytics product and built warehouse optimization and recommendation models. Planners could review and override recommendations.</p></section>
-<section id="accenture"><p class="eyebrow">2014–2019</p><h2>Accenture · Application Development Analyst</h2><p>Worked on enterprise application development, analytics, and reusable data science tooling.</p></section>
-<section id="education"><p class="eyebrow">UBC Sauder MBA · NMIMS B.Tech.</p><h2>Education</h2><p>Product and strategy studies alongside a foundation in electronics and telecommunications engineering.</p></section><a class="btn" href="https://github.com/nipunikajain/NipunikaJain/raw/main/Nipunika_Jain_CV.pdf">Open current public résumé ↗</a></div>
+<div class="roles">
+
+<section class="role" id="infoblox">
+  <header class="role-head"><img src="{{ '/img/logos/infoblox.png' | relative_url }}" alt=""><div><h2>Infoblox</h2><p>Senior AI Product Manager · May 2026 to now · Vancouver</p></div></header>
+  <p class="role-ctx"><b>Product.</b> Infoblox IQ, the AI assistant and agent platform for enterprise network infrastructure and security teams.</p>
+  <div class="inits">
+    <div class="init"><div><h3>Context-aware guardrails for the assistant <span class="stage">Shipped</span></h3><p>A context-blind guardrail was blocking legitimate requests and missing risky ones. I designed the two-pass, context-aware classifier approach and drove it from proof of concept to production enforcement with engineering, data and security teams.</p></div><div class="num">74→94%<small>guardrail block accuracy, before and after. The 94% is approximate</small></div></div>
+    <div class="init"><div><h3>Quality and evaluation programme <span class="stage">In development</span></h3><p>I lead the quality and evaluation strategy: production trace analysis, expert-validated evaluation cases, failure attribution by system layer, and controlled model and harness benchmarking. Two of ten initiatives are delivered. The others are agreed, in progress or proposed. <a href="{{ '/work/iq-case-study/' | relative_url }}">Case study →</a></p></div><div class="num">2 of 10<small>initiatives delivered so far</small></div></div>
+    <div class="init"><div><h3>MCP endpoint for customer agent stacks <span class="stage">In development</span></h3><p>I defined the tool contracts, execution flows, per-user authorization and human-approved writes that let a customer’s own agents call the assistant. It was validated end to end in a security-operations proof of concept on Kubernetes.</p></div><div class="num"></div></div>
+    <div class="init"><div><h3>Agentic operations with human approval</h3><p>I defined the user flows and acceptance criteria for agentic operations, including approval-gated changes and verification under role-based access controls, and worked with QA on test plans.</p></div><div class="num"></div></div>
+    <div class="init"><div><h3>Customer-level AI cost-to-serve model</h3><p>I built the first customer-level model of AI inference cost across cloud and on-premises deployments. An internal analysis: it exposed attribution gaps and informed pricing, packaging and margin decisions.</p></div><div class="num"></div></div>
+    <div class="init"><div><h3>General-availability readiness</h3><p>I led GA readiness across more than 30 epics spanning agents, actions, guardrails and observability, aligning engineering, data, UX and security.</p></div><div class="num">30+<small>epics coordinated</small></div></div>
+  </div>
+</section>
+
+<section class="role" id="sage">
+  <header class="role-head"><img src="{{ '/img/logos/sage.png' | relative_url }}" alt=""><div><h2>Sage</h2><p>Product Manager, MBA internship · May to July 2025 · Vancouver</p></div></header>
+  <p class="role-ctx"><b>Product.</b> Sage Intelligent Time, time-tracking software for professional services firms.</p>
+  <div class="inits">
+    <div class="init"><div><h3>Agentic alternative to manual time entry <span class="stage">Prototype</span></h3><p>I led discovery, built a working prototype, validated it with customer feedback and modelled the unit economics for the business case.</p></div><div class="num"></div></div>
+    <div class="init"><div><h3>Competitive research workflow <span class="stage">Prototype</span></h3><p>From discovery interviews and workflow mapping, I identified a way to cut competitive research from ten days to two and built a working demo. The time saving is a projection, not a measured result. I also benchmarked 21 tools to inform the AI product roadmap.</p></div><div class="num">10→2 days<small>projected research time, not yet demonstrated</small></div></div>
+  </div>
+</section>
+
+<section class="role" id="deloitte">
+  <header class="role-head"><img src="{{ '/img/logos/deloitte.png' | relative_url }}" alt=""><div><h2>Deloitte</h2><p>Senior Consultant, Product &amp; AI · 2022 to 2024 · Pune</p></div></header>
+  <p class="role-ctx"><b>Context.</b> Client-facing consulting, embedded with enterprise teams in fintech, banking and pharma.</p>
+  <div class="inits">
+    <div class="init"><div><h3>Enterprise RAG for banking and pharma clients <span class="stage">Shipped</span></h3><p>I turned compliance, cost and timeline constraints into requirements, evaluated three build approaches, selected the target architecture and led a three-engineer team through delivery. <a href="{{ '/work/genai-development/' | relative_url }}">Case study →</a></p></div><div class="num">4 weeks<small>concept to scaled deployment</small></div></div>
+    <div class="init"><div><h3>Complaint classification in a regulated pipeline <span class="stage">Shipped</span></h3><p>I defined hallucination and consistency thresholds with engineering and compliance, built prompt regression checks against a labelled evaluation set, and prioritised three use cases by regulatory risk.</p></div><div class="num">11→5%<small>complaints left unclassified</small></div></div>
+    <div class="init"><div><h3>gRPC platform migration <span class="stage">Shipped</span></h3><p>I scoped and drove the migration across eight APIs: service-level requirements, shared dependencies and trade-offs across teams. Delivered in two months with no downstream breakage, unblocking a 25-person operations team.</p></div><div class="num">30×<small>faster API responses</small></div></div>
+    <div class="init"><div><h3>MLOps infrastructure</h3><p>I defined requirements and drove delivery of training and inference pipelines, drift detection and CI/CD for model deployment.</p></div><div class="num"></div></div>
+  </div>
+</section>
+
+<section class="role" id="aioneers">
+  <header class="role-head"><img src="{{ '/img/logos/aioneers.png' | relative_url }}" alt=""><div><h2>Aioneers</h2><p>Product Manager &amp; Senior Data Scientist · 2021 to 2022 · Pune</p></div></header>
+  <p class="role-ctx"><b>Context.</b> A supply-chain software startup: demand forecasting and inventory optimisation for manufacturers and retailers.</p>
+  <div class="inits">
+    <div class="init"><div><h3>Self-serve AI forecasting product, zero to one <span class="stage">Shipped</span></h3><p>I led discovery with four domain analysts, scoped the ML-powered MVP, onboarded the first client and tracked activation and adoption. Time-to-value fell from six weeks to five days.</p></div><div class="num">€200K<small>annual recurring revenue</small></div></div>
+    <div class="init"><div><h3>Forecasting models <span class="stage">Shipped</span></h3><p>I trained the LightGBM models myself, adapting a Kaggle-winning approach. Client safety stock fell 20%.</p></div><div class="num">22→70%<small>forecast accuracy across 1,000 product time series</small></div></div>
+    <div class="init"><div><h3>Shared internal library</h3><p>I took ownership of a library used by three teams: an ownership model, contribution guidelines and a prioritised backlog, leading two developers. PR approval fell from two weeks to under two days.</p></div><div class="num">20%<small>engineering capacity reclaimed</small></div></div>
+  </div>
+</section>
+
+<section class="role" id="ecolab">
+  <header class="role-head"><img src="{{ '/img/logos/ecolab.png' | relative_url }}" alt=""><div><h2>Ecolab</h2><p>Technical Engineer, Data Science · 2019 to 2021 · Pune</p></div></header>
+  <div class="inits">
+    <div class="init"><div><h3>Supply-chain data platform</h3><p>I built an end-to-end data platform from SAP HANA to Azure with Data Factory, Databricks and CI/CD, and designed the client-facing Power BI dashboards. It enabled more than 100 daily supply-chain reports.</p></div><div class="num">−60%<small>processing time</small></div></div>
+    <div class="init"><div><h3>Warehouse optimisation models</h3><p>I built warehouse optimisation and ranking models with heuristic and operations-research methods, replacing manual space allocation and resource planning.</p></div><div class="num">$110K<small>saved a year</small></div></div>
+  </div>
+</section>
+
+<section class="role" id="accenture">
+  <header class="role-head"><img src="{{ '/img/logos/accenture.svg' | relative_url }}" alt=""><div><h2>Accenture</h2><p>Application Development Analyst, data science and analytics · 2014 to 2019 · Mumbai</p></div></header>
+  <div class="inits">
+    <div class="init"><div><h3>Standard production path for data science</h3><p>I shipped a Python project scaffold with CI/CD and environment-based configuration.</p></div><div class="num">80%<small>adoption across five data science teams</small></div></div>
+    <div class="init"><div><h3>Predictive analytics for retail clients</h3><p>I designed predictive models for retail clients. Vendor-model accuracy rose 25% and cost fell 15%.</p></div><div class="num">+22%<small>client sales</small></div></div>
+  </div>
+</section>
+
+<section class="role" id="education">
+  <header class="role-head"><img src="{{ '/img/logos/ubc.png' | relative_url }}" alt=""><div><h2>Education</h2><p>MBA, University of British Columbia, Sauder School of Business, 2026 · B.Tech, Electronics &amp; Telecommunications, NMIMS Mumbai, 2014</p></div></header>
+  <p class="role-ctx">Asia’s Top Talent Scholarship. President, Product &amp; Service Management Club.</p>
+</section>
+
+<a class="btn" href="https://github.com/nipunikajain/NipunikaJain/raw/main/Nipunika_Jain_CV.pdf">Open the résumé (PDF) ↗</a>
+</div>
